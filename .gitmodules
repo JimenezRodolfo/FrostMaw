@@ -1,0 +1,6 @@
+[submodule ".codex/skills/sprite-gen"]
+	path = .codex/skills/sprite-gen
+	url = https://github.com/aldegad/sprite-gen.git
+[submodule ".codex/skills/spritefusion-pixel-snapper"]
+	path = .codex/skills/spritefusion-pixel-snapper
+	url = https://github.com/Hugo-Dz/spritefusion-pixel-snapper.git

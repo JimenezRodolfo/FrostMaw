@@ -1,0 +1,15 @@
+{
+    "name":  "Abyss.AI",
+    "rootNamespace":  "Abyss.AI",
+    "references":  [
+                       "Abyss.Core",
+                       "Abyss.Player",
+                       "Abyss.Systems",
+                       "Abyss.World",
+                       "Unity.AI.Navigation"
+                   ],
+    "includePlatforms":  [
+
+                         ],
+    "autoReferenced":  true
+}

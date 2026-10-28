@@ -1,0 +1,12 @@
+{
+    "name": "Abyss.Player",
+    "rootNamespace": "Abyss.Player",
+    "references": [
+        "Abyss.Core",
+        "Unity.InputSystem",
+        "Unity.Cinemachine",
+        "Unity.Animation.Rigging"
+    ],
+    "includePlatforms": [],
+    "autoReferenced": true
+}

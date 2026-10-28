@@ -1,0 +1,23 @@
+{
+    "name": "Abyss.EditorTools",
+    "rootNamespace": "Abyss.EditorTools",
+    "references": [
+        "Abyss.Core",
+        "Abyss.Player",
+        "Abyss.Systems",
+        "Abyss.World",
+        "Abyss.AI",
+        "Abyss.UI",
+        "Unity.InputSystem",
+        "Unity.TextMeshPro",
+        "Unity.ugui",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.Cinemachine",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.Animation.Rigging"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "autoReferenced": true
+}

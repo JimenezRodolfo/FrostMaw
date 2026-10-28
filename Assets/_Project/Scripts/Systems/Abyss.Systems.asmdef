@@ -1,0 +1,13 @@
+{
+    "name":  "Abyss.Systems",
+    "rootNamespace":  "Abyss.Systems",
+    "references":  [
+                       "Abyss.Core",
+                       "Abyss.Player",
+                       "Unity.InputSystem"
+                   ],
+    "includePlatforms":  [
+
+                         ],
+    "autoReferenced":  true
+}
