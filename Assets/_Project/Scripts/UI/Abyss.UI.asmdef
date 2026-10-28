@@ -1,0 +1,19 @@
+{
+    "name":  "Abyss.UI",
+    "rootNamespace":  "Abyss.UI",
+    "references":  [
+                       "Abyss.Core",
+                       "Unity.InputSystem",
+                       "Unity.TextMeshPro",
+                       "Unity.ugui",
+                       "Abyss.Systems",
+                       "Abyss.World",
+                       "Unity.RenderPipelines.Core.Runtime",
+                       "Unity.RenderPipelines.Universal.Runtime",
+                       "Abyss.Player"
+                   ],
+    "includePlatforms":  [
+
+                         ],
+    "autoReferenced":  true
+}
