@@ -1,0 +1,13 @@
+﻿<Solution>
+  <Project Path="Abyss.UI.csproj" />
+  <Project Path="Abyss.Player.csproj" />
+  <Project Path="Abyss.EditorTools.csproj" />
+  <Project Path="Abyss.Core.csproj" />
+  <Project Path="Abyss.World.csproj" />
+  <Project Path="Abyss.Systems.csproj" />
+  <Project Path="Abyss.PlayModeTests.csproj" />
+  <Project Path="Abyss.AI.csproj" />
+  <Project Path="Assembly-CSharp-Editor.csproj" />
+  <Project Path="Abyss.EditorTests.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
+</Solution>

@@ -1,0 +1,68 @@
+# Unity generated
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+
+# IDEs
+.vs/
+.idea/
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Builds
+*.apk
+*.aab
+*.unitypackage
+*.app
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Crash logs
+sysinfo.txt
+crashlytics-build.properties
+
+# VS Code (mantén solo lo compartido)
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+# Isolated validation reports
+/Tools/Validation/
+
+
+/.venv/
+
+/Tools/AssetWork/
+
+# MCP config holds API keys (Meshy): never commit it
+/.mcp.json
+
+# Local tool config (holds the Meshy API key) and local agent skills: never commit
+/.codex/config.toml
+/.claude/
+
+# Review captures, test saves and throwaway test scenes stay local
+/Batch*Review/
+/ExpeditionTestSaves/
+/Assets/InitTestScene*.unity
+/Assets/InitTestScene*.unity.meta
+*.slnx.user
+/Assets/_Project/Scenes/UntitledBeforeBatch1*
