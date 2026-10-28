@@ -1,0 +1,22 @@
+{
+    "name":  "Abyss.EditorTests",
+    "rootNamespace":  "Abyss.Tests",
+    "references":  [
+                       "Abyss.Core",
+                       "Abyss.Player",
+                       "Abyss.UI",
+                       "Abyss.EditorTools",
+                       "Unity.InputSystem",
+                       "Unity.TextMeshPro",
+                       "Unity.ugui",
+                       "Abyss.World",
+                       "Unity.Cinemachine"
+                   ],
+    "includePlatforms":  [
+                             "Editor"
+                         ],
+    "optionalUnityReferences":  [
+                                    "TestAssemblies"
+                                ],
+    "autoReferenced":  false
+}
