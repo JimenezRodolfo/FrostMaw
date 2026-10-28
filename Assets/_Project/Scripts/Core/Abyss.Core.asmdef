@@ -1,0 +1,11 @@
+{
+    "name":  "Abyss.Core",
+    "rootNamespace":  "Abyss.Core",
+    "references":  [
+
+                   ],
+    "includePlatforms":  [
+
+                         ],
+    "autoReferenced":  true
+}
