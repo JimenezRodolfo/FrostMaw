@@ -1,0 +1,214 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/SampleScene.unity
+    guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/_Project/Scenes/Batch5_Wildlife.unity
+    guid: 0d0ea1a7946f0a94abdfcd035ce0e7cb
+  - enabled: 1
+    path: Assets/_Project/Scenes/Batch6_Heartbeat.unity
+    guid: 7d28de193f72eb7438f288abc94c8010
+  - enabled: 1
+    path: Assets/_Project/Scenes/Batch7_World.unity
+    guid: b5de585e659663640a149a64d12512b8
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegmentsV2/crater_band_0.unity
+    guid: 4e22ecc87c941664d98795ed5b4c1f76
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegmentsV2/crater_band_1.unity
+    guid: 0b7309783f2c68043b561ffca0a82ef4
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegmentsV2/crater_band_2.unity
+    guid: fa6e7457423fd9d4f89f370186ab126e
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegmentsV2/crater_band_3.unity
+    guid: 99f1f1b5b19d72e4ab573df1c2f859d1
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegmentsV2/crater_band_4.unity
+    guid: 0c2b999e4fca6cd4d884e27878a30c08
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegmentsV2/crater_band_5.unity
+    guid: 54d48acad56eddc4a9154820648b40eb
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegmentsV2/crater_band_6.unity
+    guid: 8e6576e6448e6874cb1da2e2c5b33446
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegmentsV2/crater_band_7.unity
+    guid: 70ca6d2230432a645aeb1e5efade7404
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegmentsV2/crater_band_8.unity
+    guid: 1765b754690aae34a9e4313fdfa2e712
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegmentsV2/crater_band_9.unity
+    guid: d9ddd9bed165a9b4cac8b788da7c1469
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegmentsV2/crater_band_10.unity
+    guid: 0ab34a11e03990541af7f16b1deafb1c
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegmentsV2/crater_band_11.unity
+    guid: d1ad2017a746a844fa68f4ffb8b89c42
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegmentsV2/crater_band_12.unity
+    guid: 9a6c21f74745ede43af0591283fc2fa7
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegmentsV2/crater_band_13.unity
+    guid: bec41a3de7734d949a3c572800af39ff
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegmentsV2/crater_band_14.unity
+    guid: a290205a5d58ea0448ce92197e6495da
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegmentsV2/crater_band_15.unity
+    guid: 4219cc1536e08af4fa4a1a84d5f3ac70
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegmentsV2/crater_band_16.unity
+    guid: 9bc74beaac5a59a45b837b3bb8f65e11
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegmentsV2/crater_band_17.unity
+    guid: 08ca0875eb14c0b43b9c6db279ff5b4d
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegmentsV2/crater_band_18.unity
+    guid: 5fbe79b0d3a564a4b99d23aedb0fcd19
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegmentsV2/crater_band_19.unity
+    guid: 18c56e2dd03ddc94cb5bb291b587b0e1
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegmentsV2/crater_band_20.unity
+    guid: 25aeae305523ded4787f07b97aa50e07
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegmentsV2/crater_band_21.unity
+    guid: af2aa699a27abc449a8ccfc522bce2c9
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegmentsV2/crater_band_22.unity
+    guid: 1d4ed0f8dcedd4345a6bf54524cdf7ad
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegmentsV2/crater_band_23.unity
+    guid: 756bef55106912b4b9670f9062d2a900
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegmentsV2/crater_band_24.unity
+    guid: 5d8db548f2d0d884c808375dfda90648
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegmentsV2/crater_band_25.unity
+    guid: 90c73dc74bf5b7445b634ba8210592a7
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegmentsV2/crater_band_26.unity
+    guid: e688a25d2daee5e479beea0dbb25628c
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegmentsV2/crater_band_27.unity
+    guid: 701db37f4285e8d42bb32c1c71651800
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegmentsV2/crater_band_28.unity
+    guid: 1f6d4817a8d08284c87b6f24096f190c
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegmentsV2/crater_band_29.unity
+    guid: 8a50131219ac3f543b4d5e1f2f6d3a07
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegmentsV2/crater_band_30.unity
+    guid: 0e8b4494491f2014bb4148d8ced0613b
+  - enabled: 1
+    path: Assets/_Project/Scenes/Batch4_World.unity
+    guid: e65568785cd0c814e8d600d280511294
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegments/layer_0_segment_0.unity
+    guid: 0f69cbcb801f62443a348afc2762294a
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegments/layer_1_segment_0.unity
+    guid: d95aec757d1d36846bea2648969ead50
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegments/layer_1_segment_1.unity
+    guid: 89368bfb14110274bb80af8941400c5f
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegments/layer_1_segment_2.unity
+    guid: bbd3174fc28c67f45b3ae7dc3cc4a23d
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegments/layer_2_segment_0.unity
+    guid: 669c3cb03fa88fd49a09cb2247283bbb
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegments/layer_2_segment_1.unity
+    guid: f84ea2d8049cf894fad97df2c2b2f764
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegments/layer_2_segment_2.unity
+    guid: 941bd81eae03dff4383481ee55064112
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegments/layer_2_segment_3.unity
+    guid: 9d6e0b6f6db41f649b65625a0de11f92
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegments/layer_3_segment_0.unity
+    guid: 795857b378ada3b4c950ab5ed639c806
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegments/layer_3_segment_1.unity
+    guid: cd88442d042b60d46a0e6c80b5fec871
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegments/layer_3_segment_2.unity
+    guid: 565450e32ee9a1a4381a6697ce97f228
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegments/layer_3_segment_3.unity
+    guid: 4bfe65cacf5558a43b8cf79285b4495d
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegments/layer_3_segment_4.unity
+    guid: 62c9cec8ade147b4b8a7ff95649fa9e7
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegments/layer_4_segment_0.unity
+    guid: b2a4622026a694c458f78bdffe50628f
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegments/layer_4_segment_1.unity
+    guid: 29d25abba3949f24aac4843d95cfe192
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegments/layer_4_segment_2.unity
+    guid: ef671690ecd1505449b1ebf8cbcc6fba
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegments/layer_4_segment_3.unity
+    guid: 83c4a7ee196fce849a0c837005946fe3
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegments/layer_4_segment_4.unity
+    guid: 5ac6c14621e10f445860b44a74404a25
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegments/layer_4_segment_5.unity
+    guid: 935adb850424c0942ac92529cfb1074d
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegments/layer_5_segment_0.unity
+    guid: 3b69c2107be265b4590080816c39904a
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegments/layer_5_segment_1.unity
+    guid: b78c4b0cb454b194b9cde0e9800204e5
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegments/layer_5_segment_2.unity
+    guid: 10d23457d1f25e34a8e7de17b5cb6741
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegments/layer_5_segment_3.unity
+    guid: 5c212620df77fad479eb56e0cbfd1baf
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegments/layer_5_segment_4.unity
+    guid: feecdc42bc22fbe409353af66f4dc60f
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegments/layer_5_segment_5.unity
+    guid: bb584d1d7ac43e647ade2f35cd74c565
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegments/layer_6_segment_0.unity
+    guid: fe01be4cf72efe74595262d95f86b7a6
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegments/layer_6_segment_1.unity
+    guid: 9c7863c80dea12746bbb90b344be2bb4
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegments/layer_6_segment_2.unity
+    guid: 5184cde5fe13be045a2ceea646809274
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegments/layer_6_segment_3.unity
+    guid: 5ff001f2914a95c4f841823d535660d7
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegments/layer_6_segment_4.unity
+    guid: 95145618faf0a304096a035cdc7e02bf
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegments/layer_6_segment_5.unity
+    guid: 71c20bfc73b9ebd4fad4547578089726
+  - enabled: 1
+    path: Assets/_Project/Scenes/WorldSegments/batch6_final_segment.unity
+    guid: 7ec615253c1b5d0478406d0d288f4cc6
+  m_configObjects:
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  m_UseUCBPForAssetBundles: 0
