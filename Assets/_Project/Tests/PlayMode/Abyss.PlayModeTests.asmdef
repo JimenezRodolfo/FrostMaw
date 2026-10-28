@@ -1,0 +1,28 @@
+{
+    "name": "Abyss.PlayModeTests",
+    "rootNamespace": "Abyss.Tests",
+    "references": [
+        "Abyss.Core",
+        "Abyss.Player",
+        "Abyss.World",
+        "Abyss.UI",
+        "Abyss.EditorTools",
+        "Unity.InputSystem",
+        "Unity.Cinemachine",
+        "Unity.TextMeshPro",
+        "Unity.ugui",
+        "Abyss.Systems",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Abyss.AI"
+    ],
+    "includePlatforms": [],
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS",
+        "UNITY_EDITOR"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ],
+    "autoReferenced": false
+}
