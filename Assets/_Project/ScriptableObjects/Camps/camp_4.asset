@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af6d309c25dbdd149b1afe7111547725, type: 3}
+  m_Name: camp_4
+  m_EditorClassIdentifier: 
+  campId: camp_4
+  nameKey: camp.name_4
+  layerId: 4
+  position: {x: 0, y: -1225, z: 11.3}
+  spawnPosition: {x: 0, y: -1224.9, z: 10.6}
+  ropeTop: {x: 2, y: -1209.9, z: 11.3}
+  ropeBottom: {x: 2, y: -1224.9, z: 11.3}
