@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41e297dabeb235746868ed5721e6fd9b, type: 3}
+  m_Name: resin_gloves
+  m_EditorClassIdentifier: 
+  nameKey: recipe.resin_gloves
+  ingredients:
+  - item: {fileID: 11400000, guid: 11dde296f27cb6248a3305ee9b3aa35c, type: 2}
+    amount: 2
+  - item: {fileID: 11400000, guid: e721fbfcb97e8be449cad4b465e5460e, type: 2}
+    amount: 2
+  - item: {fileID: 11400000, guid: ca0093a38d0c4e740b1ca4e4a734f74a, type: 2}
+    amount: 1
+  station: 2
+  seconds: 1
+  result: {fileID: 11400000, guid: 5df3e7720bfe4054ab5c876d6045add1, type: 2}
+  resultAmount: 1
+  repair: 0
+  repairAmount: 60
+  armorRepairTarget: {fileID: 0}
+  armorRepairFraction: 1
