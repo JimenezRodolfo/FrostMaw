@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0982b0b564e1fd34983749792fa11ccf, type: 3}
+  m_Name: muffledstep
+  m_EditorClassIdentifier: 
+  skillId: muffledstep
+  nameKey: skill.muffledstep
+  descriptionKey: skill.description.muffledstep
+  branch: 2
+  rank: 2
+  prerequisite: {fileID: 11400000, guid: f9a245625282f21429a28519909cde75, type: 2}
+  cost: 3
+  effect: 12
+  magnitude: 0.4
