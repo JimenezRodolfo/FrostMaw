@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0982b0b564e1fd34983749792fa11ccf, type: 3}
+  m_Name: rapiddescent
+  m_EditorClassIdentifier: 
+  skillId: rapiddescent
+  nameKey: skill.rapiddescent
+  descriptionKey: skill.description.rapiddescent
+  branch: 0
+  rank: 3
+  prerequisite: {fileID: 11400000, guid: e630f5f53428f2544a44430a9cc73807, type: 2}
+  cost: 4
+  effect: 3
+  magnitude: 0

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0982b0b564e1fd34983749792fa11ccf, type: 3}
+  m_Name: verticalimpulse
+  m_EditorClassIdentifier: 
+  skillId: verticalimpulse
+  nameKey: skill.verticalimpulse
+  descriptionKey: skill.description.verticalimpulse
+  branch: 0
+  rank: 2
+  prerequisite: {fileID: 11400000, guid: 31cbaf25de5c44e45bdeb94d48c51ac7, type: 2}
+  cost: 3
+  effect: 2
+  magnitude: 0.35
