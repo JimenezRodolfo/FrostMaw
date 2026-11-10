@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef054beb2c741264084f5c6c3813bfce, type: 3}
+  m_Name: raw_meat
+  m_EditorClassIdentifier: 
+  itemId: raw_meat
+  nameKey: item.raw_meat
+  descriptionKey: description.raw_meat
+  icon: {fileID: 21300000, guid: 01ab9630a3587564a82392db3884959a, type: 3}
+  weight: 0.25
+  maxStack: 99
+  maxDurability: 0
+  intactMesh: {fileID: 0}
+  wornMesh: {fileID: 0}
