@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4046bc2125d4f094789770e6d2751d5d, type: 3}
+  m_Name: PortraitLibrary
+  m_EditorClassIdentifier: 
+  neutral:
+  - {fileID: 21300000, guid: 38b53178e1a39d848bccad25637566f6, type: 3}
+  - {fileID: 21300000, guid: 96bb0831f2fe22d429881eb6163b2b87, type: 3}
+  - {fileID: 21300000, guid: 8a369df2c3a36204bb5571fb8fc4bb8d, type: 3}
+  - {fileID: 21300000, guid: 978846a555198ee44b287dfde95cd3ef, type: 3}
+  - {fileID: 21300000, guid: 2bae20df9296012468f756ccd2cc6917, type: 3}
+  - {fileID: 21300000, guid: 1db7fbe5c5ed6e34db4a67551762a356, type: 3}
+  speaking:
+  - {fileID: 21300000, guid: d77b63ec09fc1c54496e56bcd100a76d, type: 3}
+  - {fileID: 21300000, guid: a40432ae8685dda4d8eb4348e427c8e9, type: 3}
+  - {fileID: 21300000, guid: 8064b77f91d38c14e82df22832126ec6, type: 3}
+  - {fileID: 21300000, guid: d804ea34d10816349b3afb00c2a67426, type: 3}
+  - {fileID: 21300000, guid: 08c20a568830aec4c9187a121ded7f30, type: 3}
+  - {fileID: 21300000, guid: 8ee439635ff6ca9419d01287415daa0e, type: 3}
