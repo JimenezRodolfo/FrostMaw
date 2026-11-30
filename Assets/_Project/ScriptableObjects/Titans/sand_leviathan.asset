@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b929266d7c4488442bb77ea9bad4c092, type: 3}
+  m_Name: sand_leviathan
+  m_EditorClassIdentifier: 
+  modelId: sand_leviathan
+  nameKey: titan.sand_leviathan
+  layer: 3
+  health: 1000
+  damage: 45
+  speed: 3.2
+  detectRadius: 22
+  reach: 7
+  slamRadius: 5
+  windup: 1.5
+  recover: 2.4
+  appliesStatus: 1
+  status: 0
+  statusSeconds: 7
+  capsuleRadius: 2.2
+  capsuleHeight: 4.6
+  modelScale: 0.75
+  modelSink: 1.1
