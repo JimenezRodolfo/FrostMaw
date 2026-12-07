@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6b769528320cda4c9dc902b5468e2bf, type: 3}
+  m_Name: chitin_boots
+  m_EditorClassIdentifier: 
+  itemId: chitin_boots
+  nameKey: item.chitin_boots
+  descriptionKey: description.chitin_boots
+  icon: {fileID: 21300000, guid: 3579413c4b9cedc4c84eef6e0a34cd4b, type: 3}
+  weight: 1.4000001
+  maxStack: 20
+  maxDurability: 180
+  intactMesh: {fileID: 879920928870670807, guid: 9b237e1f95454174999784b7a3dc6850, type: 3}
+  wornMesh: {fileID: 2184809810369423032, guid: f9bcb6de249bd4e44a1d34be393b68e7, type: 3}
+  slot: 3
+  tier: 3
+  set: {fileID: 11400000, guid: 20f2887e6b990d14b927b6691f352938, type: 2}
+  warmth: 5
+  waterproof: 0
+  heatResist: 10
+  defense: 5
+  bleedResist: 0.02
+  grip: 0.05
+  vibrationDampening: 0.1
+  carryBonus: 0
+  sandProtection: 0
+  crystalWearReduction: 0

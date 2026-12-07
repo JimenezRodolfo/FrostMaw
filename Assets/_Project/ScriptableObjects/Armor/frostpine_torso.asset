@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6b769528320cda4c9dc902b5468e2bf, type: 3}
+  m_Name: frostpine_torso
+  m_EditorClassIdentifier: 
+  itemId: frostpine_torso
+  nameKey: item.frostpine_torso
+  descriptionKey: description.frostpine_torso
+  icon: {fileID: 21300000, guid: 611f26fb83822f347a863ce738592871, type: 3}
+  weight: 3
+  maxStack: 20
+  maxDurability: 150
+  intactMesh: {fileID: 5040410434284300210, guid: 40ff8d08d83f98d4f9f11e5d31e6ad4b, type: 3}
+  wornMesh: {fileID: 60384039531745772, guid: 139ae66be381e564681bc0a85b437e3c, type: 3}
+  slot: 1
+  tier: 1
+  set: {fileID: 11400000, guid: 3138115e3db644f44b1579d15dd9ae21, type: 2}
+  warmth: 35
+  waterproof: 20
+  heatResist: 0
+  defense: 6
+  bleedResist: 0.02
+  grip: 0
+  vibrationDampening: 0
+  carryBonus: 5
+  sandProtection: 0
+  crystalWearReduction: 0

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c76b39ac3d90584c82f56e10bcae6f5, type: 3}
+  m_Name: spear
+  m_EditorClassIdentifier: 
+  itemId: spear
+  nameKey: item.spear
+  descriptionKey: description.spear
+  icon: {fileID: 21300000, guid: 31a25b7c9cf16c64bbd4d98874638e0d, type: 3}
+  weight: 1.5
+  maxStack: 99
+  maxDurability: 50
+  intactMesh: {fileID: 4926226876092634177, guid: 3be8e381c878c974fbfbbe80c38e46ab, type: 3}
+  wornMesh: {fileID: 8728521979410108994, guid: b522df2fe023ad345b90a79e68808133, type: 3}
+  damage: 15
+  ranged: 0
+  stance: 1
