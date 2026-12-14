@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c76b39ac3d90584c82f56e10bcae6f5, type: 3}
+  m_Name: crystal_sword
+  m_EditorClassIdentifier: 
+  itemId: crystal_sword
+  nameKey: item.crystal_sword
+  descriptionKey: description.crystal_sword
+  icon: {fileID: 21300000, guid: 6aee9472c9499a64db2983e57059d1bf, type: 3}
+  weight: 1.3
+  maxStack: 99
+  maxDurability: 110
+  intactMesh: {fileID: 5955472799710777661, guid: ffc3ce21e4e00a3429f6a2cf2922c15e, type: 3}
+  wornMesh: {fileID: 3633504909555689213, guid: 1c753d759d1a4fc4da33d0a0e11d34a8, type: 3}
+  damage: 28
+  ranged: 0
+  stance: 0

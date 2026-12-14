@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b917559df01ab24c9c10bbd142e0083, type: 3}
+  m_Name: q_quartz_lamps
+  m_EditorClassIdentifier: 
+  questId: q_quartz_lamps
+  titleKey: quest.q_quartz_lamps
+  descriptionKey: quest.q_quartz_lamps.desc
+  layer: 1
+  main: 0
+  estimatedMinutes: 20
+  prerequisites:
+  - {fileID: 11400000, guid: c9ab8a45ffe10724f99beff4f45d7631, type: 2}
+  requiredLevel: 1
+  objective: 3
+  targetId: quartz
+  amount: 12
+  rewardExperience: 110
+  rewardCoins: 70
+  rewardItems: []

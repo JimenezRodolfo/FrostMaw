@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6b769528320cda4c9dc902b5468e2bf, type: 3}
+  m_Name: crystal_legs
+  m_EditorClassIdentifier: 
+  itemId: crystal_legs
+  nameKey: item.crystal_legs
+  descriptionKey: description.crystal_legs
+  icon: {fileID: 21300000, guid: d9f700e76a0016b4791531b941ff67c2, type: 3}
+  weight: 2
+  maxStack: 20
+  maxDurability: 220
+  intactMesh: {fileID: 1419747421803457599, guid: 1221e64374e142c4bb85fcbbf2b7accb, type: 3}
+  wornMesh: {fileID: 5892321345520178164, guid: 3ec1ae3f5af58eb44bdbf4e31b51dce7, type: 3}
+  slot: 2
+  tier: 4
+  set: {fileID: 11400000, guid: d7ec4f1b0307bd443a89a872e3984b7a, type: 2}
+  warmth: 10
+  waterproof: 0
+  heatResist: 0
+  defense: 15
+  bleedResist: 0.02
+  grip: 0
+  vibrationDampening: 0
+  carryBonus: 0
+  sandProtection: 0
+  crystalWearReduction: 0

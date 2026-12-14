@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b917559df01ab24c9c10bbd142e0083, type: 3}
+  m_Name: q_firewood
+  m_EditorClassIdentifier: 
+  questId: q_firewood
+  titleKey: quest.q_firewood
+  descriptionKey: quest.q_firewood.desc
+  layer: 0
+  main: 0
+  estimatedMinutes: 15
+  prerequisites:
+  - {fileID: 11400000, guid: bc468a71101153b42bddc9ddc04f93e3, type: 2}
+  requiredLevel: 1
+  objective: 8
+  targetId: wood
+  amount: 10
+  rewardExperience: 70
+  rewardCoins: 40
+  rewardItems:
+  - item: {fileID: 11400000, guid: 39f2aea9efaba754a83063aa486428ff, type: 2}
+    amount: 4

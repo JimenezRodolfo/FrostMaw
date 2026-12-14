@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6b769528320cda4c9dc902b5468e2bf, type: 3}
+  m_Name: resin_head
+  m_EditorClassIdentifier: 
+  itemId: resin_head
+  nameKey: item.resin_head
+  descriptionKey: description.resin_head
+  icon: {fileID: 21300000, guid: 2eb5535c20584c64dbd80b8296827fdc, type: 3}
+  weight: 0.4
+  maxStack: 20
+  maxDurability: 150
+  intactMesh: {fileID: 4375007606206872233, guid: 84196cd00d454e9408f1822a13e8a4f0, type: 3}
+  wornMesh: {fileID: 517161085203994248, guid: 0bfd321e9cd782a479441065aa2afed2, type: 3}
+  slot: 0
+  tier: 2
+  set: {fileID: 11400000, guid: 0ab216b85cc4a7543937ab8be331d1ce, type: 2}
+  warmth: 10
+  waterproof: 100
+  heatResist: 0
+  defense: 3
+  bleedResist: 0.02
+  grip: 0
+  vibrationDampening: 0
+  carryBonus: 0
+  sandProtection: 0
+  crystalWearReduction: 0

@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6b769528320cda4c9dc902b5468e2bf, type: 3}
+  m_Name: crystal_boots
+  m_EditorClassIdentifier: 
+  itemId: crystal_boots
+  nameKey: item.crystal_boots
+  descriptionKey: description.crystal_boots
+  icon: {fileID: 21300000, guid: 965909ddd404f6244b7607ae2ce15a8e, type: 3}
+  weight: 1.5
+  maxStack: 20
+  maxDurability: 220
+  intactMesh: {fileID: 6469510568464385619, guid: 79711f0fa43217244a16c27ae4b515ad, type: 3}
+  wornMesh: {fileID: 7587833049314349808, guid: 117367b256d83bc44b9420ac4cb84878, type: 3}
+  slot: 3
+  tier: 4
+  set: {fileID: 11400000, guid: d7ec4f1b0307bd443a89a872e3984b7a, type: 2}
+  warmth: 8
+  waterproof: 0
+  heatResist: 0
+  defense: 10
+  bleedResist: 0.02
+  grip: 0.1
+  vibrationDampening: 0.1
+  carryBonus: 0
+  sandProtection: 0
+  crystalWearReduction: 0

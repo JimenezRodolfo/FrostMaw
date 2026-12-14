@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b917559df01ab24c9c10bbd142e0083, type: 3}
+  m_Name: q_into_canopy
+  m_EditorClassIdentifier: 
+  questId: q_into_canopy
+  titleKey: quest.q_into_canopy
+  descriptionKey: quest.q_into_canopy.desc
+  layer: 2
+  main: 1
+  estimatedMinutes: 30
+  prerequisites:
+  - {fileID: 11400000, guid: 8bf96cb7e0f5cee47b9d308e9b2574c1, type: 2}
+  requiredLevel: 5
+  objective: 5
+  targetId: camp_2
+  amount: 1
+  rewardExperience: 340
+  rewardCoins: 160
+  rewardItems: []

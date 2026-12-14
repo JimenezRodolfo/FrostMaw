@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6b769528320cda4c9dc902b5468e2bf, type: 3}
+  m_Name: chitin_torso
+  m_EditorClassIdentifier: 
+  itemId: chitin_torso
+  nameKey: item.chitin_torso
+  descriptionKey: description.chitin_torso
+  icon: {fileID: 21300000, guid: 109fa2f9e8a14c7498128b6e3aaba7ec, type: 3}
+  weight: 3
+  maxStack: 20
+  maxDurability: 180
+  intactMesh: {fileID: 381080623345601854, guid: a9dfd46791a3e574c8227a398bd43b31, type: 3}
+  wornMesh: {fileID: 713210676423234000, guid: 723a1d889ea12484d8728915db1b6369, type: 3}
+  slot: 1
+  tier: 3
+  set: {fileID: 11400000, guid: 20f2887e6b990d14b927b6691f352938, type: 2}
+  warmth: 10
+  waterproof: 0
+  heatResist: 30
+  defense: 9
+  bleedResist: 0.02
+  grip: 0
+  vibrationDampening: 0
+  carryBonus: 5
+  sandProtection: 0
+  crystalWearReduction: 0

@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6b769528320cda4c9dc902b5468e2bf, type: 3}
+  m_Name: resin_gloves
+  m_EditorClassIdentifier: 
+  itemId: resin_gloves
+  nameKey: item.resin_gloves
+  descriptionKey: description.resin_gloves
+  icon: {fileID: 21300000, guid: e92093a42066f074daf0e2563d817b1a, type: 3}
+  weight: 0.4
+  maxStack: 20
+  maxDurability: 150
+  intactMesh: {fileID: 2913745490670289409, guid: e650180f859bad1489702f6e38f950f1, type: 3}
+  wornMesh: {fileID: 6121916276828816706, guid: 1b5361ad23bfe9442b86e23fdd9d549e, type: 3}
+  slot: 4
+  tier: 2
+  set: {fileID: 11400000, guid: 0ab216b85cc4a7543937ab8be331d1ce, type: 2}
+  warmth: 5
+  waterproof: 100
+  heatResist: 0
+  defense: 3
+  bleedResist: 0.02
+  grip: 0.25
+  vibrationDampening: 0
+  carryBonus: 0
+  sandProtection: 0
+  crystalWearReduction: 0

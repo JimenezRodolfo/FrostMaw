@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b917559df01ab24c9c10bbd142e0083, type: 3}
+  m_Name: q_gorge_relics
+  m_EditorClassIdentifier: 
+  questId: q_gorge_relics
+  titleKey: quest.q_gorge_relics
+  descriptionKey: quest.q_gorge_relics.desc
+  layer: 1
+  main: 1
+  estimatedMinutes: 40
+  prerequisites:
+  - {fileID: 11400000, guid: f27917b40133d2946b67a0b175570c10, type: 2}
+  requiredLevel: 1
+  objective: 1
+  targetId: layer_1_relic
+  amount: 3
+  rewardExperience: 320
+  rewardCoins: 150
+  rewardItems:
+  - item: {fileID: 11400000, guid: 0a455c873faaacd40942f6d1a85dcee3, type: 2}
+    amount: 2

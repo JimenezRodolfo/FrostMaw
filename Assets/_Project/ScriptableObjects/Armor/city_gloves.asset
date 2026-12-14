@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6b769528320cda4c9dc902b5468e2bf, type: 3}
+  m_Name: city_gloves
+  m_EditorClassIdentifier: 
+  itemId: city_gloves
+  nameKey: item.city_gloves
+  descriptionKey: description.city_gloves
+  icon: {fileID: 21300000, guid: f13ae6e9900767c408b4ef5031a2715b, type: 3}
+  weight: 0.2
+  maxStack: 20
+  maxDurability: 75
+  intactMesh: {fileID: 6022111452651049098, guid: e4bfaf3c7fab3d344b216db6150ae5e6, type: 3}
+  wornMesh: {fileID: 6799580685018233911, guid: 64fd8f5cafbd6c44280c7225d954f36b, type: 3}
+  slot: 4
+  tier: 0
+  set: {fileID: 0}
+  warmth: 6
+  waterproof: 0
+  heatResist: 0
+  defense: 1
+  bleedResist: 0
+  grip: 0
+  vibrationDampening: 0
+  carryBonus: 0
+  sandProtection: 0
+  crystalWearReduction: 0

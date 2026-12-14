@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b917559df01ab24c9c10bbd142e0083, type: 3}
+  m_Name: q_weeping_toads
+  m_EditorClassIdentifier: 
+  questId: q_weeping_toads
+  titleKey: quest.q_weeping_toads
+  descriptionKey: quest.q_weeping_toads.desc
+  layer: 2
+  main: 0
+  estimatedMinutes: 30
+  prerequisites:
+  - {fileID: 11400000, guid: 042b85632f0c14f4d92280d6e8f75aaa, type: 2}
+  requiredLevel: 1
+  objective: 4
+  targetId: weeping_toad
+  amount: 3
+  rewardExperience: 270
+  rewardCoins: 130
+  rewardItems:
+  - item: {fileID: 11400000, guid: 33a109aec3e56fe47b93d8a82fc3cf2c, type: 2}
+    amount: 2

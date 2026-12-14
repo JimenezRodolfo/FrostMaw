@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 732c7bdffdb8a1e48b1617acb141e2d3, type: 3}
+  m_Name: UITheme
+  m_EditorClassIdentifier: 
+  panel: {r: 0.25, g: 0.17, b: 0.1, a: 0.78}
+  text: {r: 0.99, g: 0.96, b: 0.88, a: 1}
+  accent: {r: 1, g: 0.74, b: 0.26, a: 1}
+  warning: {r: 1, g: 0.35, b: 0.25, a: 1}
+  trail: {r: 1, g: 0.8, b: 0.25, a: 1}
+  outline: {r: 0, g: 0, b: 0, a: 1}
+  layerAccents:
+  - {r: 0.6, g: 0.8, b: 1, a: 1}
+  - {r: 0.3, g: 0.7, b: 1, a: 1}
+  - {r: 0.3, g: 0.8, b: 0.5, a: 1}
+  - {r: 1, g: 0.5, b: 0.2, a: 1}
+  - {r: 0.7, g: 0.4, b: 1, a: 1}
+  - {r: 0.9, g: 0.7, b: 0.8, a: 1}
+  - {r: 0.7, g: 0.9, b: 0.9, a: 1}
+  font: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  panelSprite: {fileID: 21300000, guid: 0bcdc1eced8a6a84cb9ace6f6e8b56fa, type: 3}
+  iconFrame: {fileID: 21300000, guid: 52d37e09d2a5be844ab205aefd3c1923, type: 3}
+  textSize: 24
+  spacing: 12
+  outlineWidth: 0
+  glassMaterial: {fileID: 2100000, guid: 1ee5149af4a348c4d81c23a21a12f66f, type: 2}
+  veilMaterial: {fileID: 2100000, guid: 21ef75644bc484940afa55831dfa981c, type: 2}
+  cell: {r: 0.08, g: 0.075, b: 0.065, a: 0.78}
+  veil: {r: 0.2, g: 0.12, b: 0.05, a: 0.24}
+  mutedText: {r: 0.87, g: 0.8, b: 0.66, a: 1}
+  cellSprite: {fileID: 21300000, guid: 52d37e09d2a5be844ab205aefd3c1923, type: 3}
+  slotSprite: {fileID: 21300000, guid: 38f250a7ff646a54aa5ca0aabf039687, type: 3}
+  heading: {r: 1, g: 0.7, b: 0.2, a: 1}
+  healthBar: {r: 1, g: 0.33, b: 0.4, a: 1}
+  staminaBar: {r: 0.56, g: 0.95, b: 0.45, a: 1}
+  hungerBar: {r: 1, g: 0.67, b: 0.27, a: 1}
+  thirstBar: {r: 0.33, g: 0.73, b: 1, a: 1}
+  transition: 0.18
+  fillSpeed: 10
+  trailDelay: 0.4
+  lowThreshold: 0.25
+  pulseSpeed: 6
+  pulseMinimum: 0.5
+  toastDuration: 3

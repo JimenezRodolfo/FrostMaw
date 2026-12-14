@@ -1,0 +1,2428 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b126bb8bc4e988048a74f0d95f024707, type: 3}
+  m_Name: Localization
+  m_EditorClassIdentifier: 
+  entries:
+  - key: debug.title
+    es: Consola de desarrollo
+    en: Development console
+  - key: debug.help
+    es: 'F1: consola | teleport 0-6 | cave 1-5 [exit] | endgame | speed 0.1-10 |
+      god | give <id> <cantidad> | set <stat> <valor> | timescale 0-10'
+    en: 'F1: console | teleport 0-6 | cave 1-5 [exit] | endgame | speed 0.1-10 |
+      god | give <id> <amount> | set <stat> <value> | timescale 0-10'
+  - key: debug.command
+    es: Escribe un comando...
+    en: Enter a command...
+  - key: debug.ok
+    es: Comando ejecutado.
+    en: Command executed.
+  - key: debug.failed
+    es: "Comando inv\xE1lido o sistema no disponible."
+    en: Invalid command or unavailable system.
+  - key: ui.close
+    es: Cerrar
+    en: Close
+  - key: ui.stat
+    es: Estamina
+    en: Stamina
+  - key: ui.tooltip.title
+    es: Ranura
+    en: Slot
+  - key: ui.tooltip.body
+    es: "Aqu\xED se mostrar\xE1 el objeto equipado."
+    en: The equipped item will appear here.
+  - key: ui.ready
+    es: Base de interfaz lista.
+    en: UI foundation ready.
+  - key: layer.hub
+    es: Ciudad de Escarcha
+    en: Frostpine Hub
+  - key: layer.gorge
+    es: Garganta de Escarcha
+    en: Frost Gorge
+  - key: hud.depth
+    es: 'Profundidad: {0:0} m'
+    en: 'Depth: {0:0} m'
+  - key: hud.pitons
+    es: 'Pitones: {0:0}'
+    en: 'Pitons: {0:0}'
+  - key: traversal.interact
+    es: 'E / X: usar cuerda o anclaje'
+    en: 'E / X: use rope or anchor'
+  - key: traversal.piton
+    es: "P / RB: colocar pit\xF3n y descansar"
+    en: 'P / RB: place piton and rest'
+  - key: traversal.grab
+    es: "Mant\xE9n clic izquierdo / LT junto a una pared para agarrarte"
+    en: Hold left click / LT near a wall to grab it
+  - key: traversal.controls
+    es: "WASD: mover | Rat\xF3n: c\xE1mara | Shift: correr | Ctrl: agacharse\nEspacio:
+      saltar | Clic izquierdo: agarrarse | Q: soltarse\nP: pit\xF3n | E: usar anclaje/cuerda
+      | F1: consola\nConsola: set health 100 / set stamina 100"
+    en: 'WASD: move | Mouse: camera | Shift: sprint | Ctrl: crouch
+
+      Space:
+      jump | Left click: grab | Q: release
+
+      P: piton | E: use anchor/rope |
+      F1: console
+
+      Console: set health 100 / set stamina 100'
+  - key: hud.health
+    es: 'Vida: {0:0} / {1:0}'
+    en: 'Health: {0:0} / {1:0}'
+  - key: hud.health_depleted
+    es: 'Sin vida. F1: set health 100 para volver a moverte.'
+    en: 'No health. F1: set health 100 to move again.'
+  - key: traversal.anchor
+    es: "WASD / stick: volver a escalar | Sin direcci\xF3n: descansar"
+    en: 'WASD / stick: resume climbing | No direction: rest'
+  - key: hud.hunger
+    es: Hambre {0:0} / {1:0}
+    en: Hunger {0:0} / {1:0}
+  - key: hud.thirst
+    es: Sed {0:0} / {1:0}
+    en: Thirst {0:0} / {1:0}
+  - key: inventory.title
+    es: "Mochila y fabricaci\xF3n"
+    en: Backpack and crafting
+  - key: inventory.help
+    es: 'Clic: equipar herramienta o usar consumible. Arrastrar: mover.
+
+      Clic
+      derecho: dividir pila. I / Esc: cerrar.'
+    en: 'Click: select tool or use consumable. Drag: move.
+
+      Right click: split
+      stack. I / Esc: close.'
+  - key: inventory.weight
+    es: Carga {0:0.0} / {1:0.0} kg
+    en: Load {0:0.0} / {1:0.0} kg
+  - key: inventory.condition
+    es: Durabilidad {0:0} / {1:0}
+    en: Durability {0:0} / {1:0}
+  - key: inventory.empty
+    es: "Vac\xEDo"
+    en: Empty
+  - key: inventory.sort
+    es: Ordenar
+    en: Sort
+  - key: inventory.no_tool
+    es: Sin herramienta
+    en: No tool
+  - key: inventory.pickup_amount
+    es: +{0:0}
+    en: +{0:0}
+  - key: inventory.full
+    es: 'Mochila llena: libera una ranura.'
+    en: 'Backpack full: free a slot.'
+  - key: inventory.worn
+    es: 'Herramienta desgastada: menos del 25%.'
+    en: 'Tool worn: below 25%.'
+  - key: inventory.broken
+    es: 'Herramienta rota: repara o fabrica otra.'
+    en: 'Tool broken: repair or craft another.'
+  - key: survival.mine
+    es: '[E] Minar'
+    en: '[E] Mine'
+  - key: survival.gather
+    es: '[E] Recolectar'
+    en: '[E] Gather'
+  - key: survival.tool_required
+    es: Selecciona una herramienta compatible sin romper.
+    en: Select an unbroken compatible tool.
+  - key: survival.no_stamina
+    es: Sin estamina para extraer.
+    en: Insufficient stamina to extract.
+  - key: survival.controls
+    es: "I: mochila y fabricaci\xF3n | E: extraer / recolectar\n1: comer | 2: beber
+      | 3: vendaje | 4: ant\xEDdoto\nConsola: set hunger 0 / set thirst 0 / set bleeding
+      1 / set poison 1\nCocina/forja: ac\xE9rcate al bloque de estaci\xF3n."
+    en: 'I: backpack and crafting | E: extract / gather
+
+      1: eat | 2: drink
+      | 3: bandage | 4: antidote
+
+      Console: set hunger 0 / set thirst 0 / set
+      bleeding 1 / set poison 1
+
+      Cooking/forge: approach the station block.'
+  - key: craft.title
+    es: "Fabricaci\xF3n"
+    en: Crafting
+  - key: craft.busy
+    es: Fabricando...
+    en: Crafting...
+  - key: craft.complete
+    es: "Fabricaci\xF3n completada."
+    en: Crafting complete.
+  - key: craft.unavailable
+    es: "Revisa ingredientes, estaci\xF3n y espacio."
+    en: Check ingredients, station and space.
+  - key: craft.ingredient
+    es: '{0:0}/{1:0}'
+    en: '{0:0}/{1:0}'
+  - key: station.backpack
+    es: Mochila
+    en: Backpack
+  - key: station.camp
+    es: Cocina
+    en: Cooking station
+  - key: station.city
+    es: Forja
+    en: Forge
+  - key: status.bleeding
+    es: Sangrado
+    en: Bleeding
+  - key: status.poison
+    es: Veneno
+    en: Poison
+  - key: status.hypothermia
+    es: Hipotermia
+    en: Hypothermia
+  - key: status.wet
+    es: Mojado
+    en: Wet
+  - key: status.heat
+    es: Calor
+    en: Heat stroke
+  - key: status.timer
+    es: '{0:0} s'
+    en: '{0:0} s'
+  - key: status.bleeding.help
+    es: Pierdes salud. Usa un vendaje.
+    en: Loses health over time. Use a bandage.
+  - key: status.poison.help
+    es: "Pierdes salud. Usa un ant\xEDdoto."
+    en: Loses health over time. Use an antidote.
+  - key: status.hypothermia.help
+    es: "El fr\xEDo reduce estamina y recuperaci\xF3n."
+    en: Cold reduces stamina capacity and regeneration.
+  - key: status.wet.help
+    es: La ropa mojada pierde aislamiento.
+    en: Wet clothing loses insulation.
+  - key: status.heat.help
+    es: El calor aumenta la sed.
+    en: Heat increases thirst.
+  - key: item.wood
+    es: Pino helado
+    en: Frostpine wood
+  - key: description.wood
+    es: Material para herramientas y anclajes.
+    en: Material for tools and anchors.
+  - key: recipe.wood
+    es: Pino helado
+    en: Frostpine wood
+  - key: item.herb
+    es: Hierba medicinal
+    en: Medicinal herb
+  - key: description.herb
+    es: "Ingrediente de vendajes y ant\xEDdotos."
+    en: Bandage and antidote ingredient.
+  - key: recipe.herb
+    es: Hierba medicinal
+    en: Medicinal herb
+  - key: item.quartz
+    es: Cuarzo de escarcha
+    en: Frost quartz
+  - key: description.quartz
+    es: Mineral para fabricar y reparar.
+    en: Mineral for crafting and repair.
+  - key: recipe.quartz
+    es: Cuarzo de escarcha
+    en: Frost quartz
+  - key: item.raw_meat
+    es: Carne cruda
+    en: Raw meat
+  - key: description.raw_meat
+    es: "Cocina en una estaci\xF3n para obtener comida."
+    en: Cook at a station to make food.
+  - key: recipe.raw_meat
+    es: Carne cruda
+    en: Raw meat
+  - key: item.torch
+    es: Antorcha
+    en: Torch
+  - key: description.torch
+    es: "Suministro de iluminaci\xF3n para una futura expedici\xF3n."
+    en: Lighting supply for a future expedition.
+  - key: recipe.torch
+    es: Antorcha
+    en: Torch
+  - key: item.piton
+    es: "Pit\xF3n"
+    en: Piton
+  - key: description.piton
+    es: Se consume al colocar un anclaje en pared.
+    en: Consumed when placing a wall anchor.
+  - key: recipe.piton
+    es: "Pit\xF3n"
+    en: Piton
+  - key: item.pickaxe
+    es: "Pico b\xE1sico"
+    en: Basic pickaxe
+  - key: description.pickaxe
+    es: Extrae mineral y reliquias. Se puede reparar.
+    en: Extracts ore and relics. Repairable.
+  - key: recipe.pickaxe
+    es: "Pico b\xE1sico"
+    en: Basic pickaxe
+  - key: item.improvised_pickaxe
+    es: Pico improvisado
+    en: Improvised pickaxe
+  - key: description.improvised_pickaxe
+    es: "Extrae mineral b\xE1sico; no sirve para reliquias antiguas."
+    en: Extracts basic ore; cannot extract ancient relics.
+  - key: recipe.improvised_pickaxe
+    es: Pico improvisado
+    en: Improvised pickaxe
+  - key: item.knife
+    es: Cuchillo
+    en: Knife
+  - key: description.knife
+    es: Permite recolectar carne de restos.
+    en: Harvests meat from remains.
+  - key: recipe.knife
+    es: Cuchillo
+    en: Knife
+  - key: item.spear
+    es: Lanza
+    en: Spear
+  - key: description.spear
+    es: Arma de alcance corto.
+    en: Short-range weapon.
+  - key: recipe.spear
+    es: Lanza
+    en: Spear
+  - key: item.bronze_relic
+    es: Bronce antiguo
+    en: Ancient bronze
+  - key: description.bronze_relic
+    es: "Su valor aumenta con la profundidad de extracci\xF3n."
+    en: Value increases with extraction depth.
+  - key: recipe.bronze_relic
+    es: Bronce antiguo
+    en: Ancient bronze
+  - key: item.cooked_meat
+    es: Carne cocinada
+    en: Cooked meat
+  - key: description.cooked_meat
+    es: Restaura hambre y algo de salud.
+    en: Restores hunger and some health.
+  - key: recipe.cooked_meat
+    es: Carne cocinada
+    en: Cooked meat
+  - key: item.water
+    es: Agua
+    en: Water
+  - key: description.water
+    es: Restaura sed.
+    en: Restores thirst.
+  - key: recipe.water
+    es: Agua
+    en: Water
+  - key: item.bandage
+    es: Vendaje
+    en: Bandage
+  - key: description.bandage
+    es: Cura sangrado y restaura salud.
+    en: Cures bleeding and restores health.
+  - key: recipe.bandage
+    es: Vendaje
+    en: Bandage
+  - key: item.antidote
+    es: "Ant\xEDdoto"
+    en: Antidote
+  - key: description.antidote
+    es: Elimina el veneno.
+    en: Removes poison.
+  - key: recipe.antidote
+    es: "Ant\xEDdoto"
+    en: Antidote
+  - key: recipe.repair
+    es: Reparar herramienta seleccionada
+    en: Repair selected tool
+  - key: quick.1
+    es: '[1]'
+    en: '[1]'
+  - key: quick.2
+    es: '[2]'
+    en: '[2]'
+  - key: quick.3
+    es: '[3]'
+    en: '[3]'
+  - key: quick.4
+    es: '[4]'
+    en: '[4]'
+  - key: inventory.selected
+    es: Equipada
+    en: Selected
+  - key: survival.wheel
+    es: "Rueda del rat\xF3n: cambiar herramienta"
+    en: 'Mouse wheel: cycle tools'
+  - key: equipment.menu
+    es: "Equipo y fabricaci\xF3n"
+    en: Equipment & crafting
+  - key: equipment.effects
+    es: "Reducir efectos de fr\xEDo"
+    en: Reduce cold effects
+  - key: equipment.tab
+    es: Mochila y equipo
+    en: Backpack & gear
+  - key: equipment.title
+    es: Equipo del explorador
+    en: Explorer equipment
+  - key: equipment.help
+    es: 'Clic en ropa: equipar. Clic en una pieza del cuerpo: quitar. Arrastra ropa
+      sobre su ranura.'
+    en: Click clothing to equip. Click a worn piece to remove it. Drag armor onto
+      its slot.
+  - key: equipment.summary
+    es: "Aislamiento {0:0}\nImpermeable {1:0}%\nDefensa {2:0} | Agarre +{3:0}%\nVibraci\xF3n
+      -{4:0}%   Carga +{5:0} kg"
+    en: 'Warmth {0:0}
+
+      Waterproof {1:0}%
+
+      Defense {2:0} | Grip +{3:0}%
+
+      Vibration
+      -{4:0}%   Capacity +{5:0} kg'
+  - key: equipment.compare
+    es: 'Cambio al equipar
+
+      Aislamiento {0:+0;-0;0}   Defensa {1:+0;-0;0}
+
+      Agarre
+      {2:+0;-0;0}%   Carga {3:+0;-0;0} kg'
+    en: 'Change when equipped
+
+      Warmth {0:+0;-0;0}   Defense {1:+0;-0;0}
+
+      Grip
+      {2:+0;-0;0}%   Capacity {3:+0;-0;0} kg'
+  - key: equipment.intact
+    es: Buen estado
+    en: Intact
+  - key: equipment.worn
+    es: Ropa desgastada (<25%)
+    en: Armor worn (<25%)
+  - key: equipment.broken
+    es: "Rota: sin protecci\xF3n"
+    en: 'Broken: no protection'
+  - key: equipment.empty
+    es: Sin equipar
+    en: Unequipped
+  - key: equipment.set3
+    es: "Frostpine 3/5: -15% hambre adicional por fr\xEDo"
+    en: 'Frostpine 3/5: -15% extra cold hunger'
+  - key: equipment.set5
+    es: "Frostpine 5/5: protecci\xF3n contra hipotermia inicial"
+    en: 'Frostpine 5/5: first-level hypothermia protection'
+  - key: temperature.readout
+    es: "Fr\xEDo {0:0}% | Aislamiento {1:0}"
+    en: Cold {0:0}% | Warmth {1:0}
+  - key: temperature.heat
+    es: Calor {0:0}% | Aislamiento {1:0}
+    en: Heat {0:0}% | Warmth {1:0}
+  - key: status.severity
+    es: '{0:0}%'
+    en: '{0:0}%'
+  - key: equipment.chest
+    es: '[E] Abrir cofre Frostpine'
+    en: '[E] Open Frostpine chest'
+  - key: equipment.chest_empty
+    es: "Cofre vac\xEDo"
+    en: Chest empty
+  - key: equipment.controls
+    es: "I: mochila/equipo o fabricaci\xF3n | Cofre azul: conjunto Frostpine\nConsola:
+      give wolf_pelt 10 | set wet 1 | god\nRopa de ciudad: fr\xEDo 48%. Quita una
+      pieza para probar hipotermia."
+    en: 'I: backpack/gear or crafting | Blue chest: Frostpine set
+
+      Console:
+      give wolf_pelt 10 | set wet 1 | god
+
+      City clothes: 48% cold exposure.
+      Remove a piece to test hypothermia.'
+  - key: equipment.head
+    es: Cabeza
+    en: Head
+  - key: item.city_head
+    es: Gorro de lana
+    en: Wool cap
+  - key: recipe.city_head
+    es: Gorro de lana
+    en: Wool cap
+  - key: description.city_head
+    es: "Ropa b\xE1sica. Equipa desde la mochila y compara sus estad\xEDsticas."
+    en: Basic clothing. Equip from the backpack and compare its stats.
+  - key: recipe.repair_city_head_camp
+    es: 'Kit 50%: Gorro de lana'
+    en: 'Kit 50%: Wool cap'
+  - key: recipe.repair_city_head_forge
+    es: 'Forja 100%: Gorro de lana'
+    en: 'Forge 100%: Wool cap'
+  - key: item.frostpine_head
+    es: Capucha de lobo
+    en: Wolf hood
+  - key: recipe.frostpine_head
+    es: Capucha de lobo
+    en: Wolf hood
+  - key: description.frostpine_head
+    es: Ropa aislante Frostpine. Tres y cinco piezas intactas activan bonos.
+    en: Frostpine insulation. Three and five unbroken pieces activate set bonuses.
+  - key: recipe.repair_frostpine_head_camp
+    es: 'Kit 50%: Capucha de lobo'
+    en: 'Kit 50%: Wolf hood'
+  - key: recipe.repair_frostpine_head_forge
+    es: 'Forja 100%: Capucha de lobo'
+    en: 'Forge 100%: Wolf hood'
+  - key: equipment.torso
+    es: Torso
+    en: Torso
+  - key: item.city_torso
+    es: Chaqueta acolchada
+    en: Padded jacket
+  - key: recipe.city_torso
+    es: Chaqueta acolchada
+    en: Padded jacket
+  - key: description.city_torso
+    es: "Ropa b\xE1sica. Equipa desde la mochila y compara sus estad\xEDsticas."
+    en: Basic clothing. Equip from the backpack and compare its stats.
+  - key: recipe.repair_city_torso_camp
+    es: 'Kit 50%: Chaqueta acolchada'
+    en: 'Kit 50%: Padded jacket'
+  - key: recipe.repair_city_torso_forge
+    es: 'Forja 100%: Chaqueta acolchada'
+    en: 'Forge 100%: Padded jacket'
+  - key: item.frostpine_torso
+    es: Abrigo Frostpine
+    en: Frostpine coat
+  - key: recipe.frostpine_torso
+    es: Abrigo Frostpine
+    en: Frostpine coat
+  - key: description.frostpine_torso
+    es: Ropa aislante Frostpine. Tres y cinco piezas intactas activan bonos.
+    en: Frostpine insulation. Three and five unbroken pieces activate set bonuses.
+  - key: recipe.repair_frostpine_torso_camp
+    es: 'Kit 50%: Abrigo Frostpine'
+    en: 'Kit 50%: Frostpine coat'
+  - key: recipe.repair_frostpine_torso_forge
+    es: 'Forja 100%: Abrigo Frostpine'
+    en: 'Forge 100%: Frostpine coat'
+  - key: equipment.legs
+    es: Piernas
+    en: Legs
+  - key: item.city_legs
+    es: "Pantal\xF3n de lana"
+    en: Wool trousers
+  - key: recipe.city_legs
+    es: "Pantal\xF3n de lana"
+    en: Wool trousers
+  - key: description.city_legs
+    es: "Ropa b\xE1sica. Equipa desde la mochila y compara sus estad\xEDsticas."
+    en: Basic clothing. Equip from the backpack and compare its stats.
+  - key: recipe.repair_city_legs_camp
+    es: "Kit 50%: Pantal\xF3n de lana"
+    en: 'Kit 50%: Wool trousers'
+  - key: recipe.repair_city_legs_forge
+    es: "Forja 100%: Pantal\xF3n de lana"
+    en: 'Forge 100%: Wool trousers'
+  - key: item.frostpine_legs
+    es: "Pantal\xF3n forrado"
+    en: Lined trousers
+  - key: recipe.frostpine_legs
+    es: "Pantal\xF3n forrado"
+    en: Lined trousers
+  - key: description.frostpine_legs
+    es: Ropa aislante Frostpine. Tres y cinco piezas intactas activan bonos.
+    en: Frostpine insulation. Three and five unbroken pieces activate set bonuses.
+  - key: recipe.repair_frostpine_legs_camp
+    es: "Kit 50%: Pantal\xF3n forrado"
+    en: 'Kit 50%: Lined trousers'
+  - key: recipe.repair_frostpine_legs_forge
+    es: "Forja 100%: Pantal\xF3n forrado"
+    en: 'Forge 100%: Lined trousers'
+  - key: equipment.boots
+    es: Botas
+    en: Boots
+  - key: item.city_boots
+    es: Botas de cuero
+    en: Leather boots
+  - key: recipe.city_boots
+    es: Botas de cuero
+    en: Leather boots
+  - key: description.city_boots
+    es: "Ropa b\xE1sica. Equipa desde la mochila y compara sus estad\xEDsticas."
+    en: Basic clothing. Equip from the backpack and compare its stats.
+  - key: recipe.repair_city_boots_camp
+    es: 'Kit 50%: Botas de cuero'
+    en: 'Kit 50%: Leather boots'
+  - key: recipe.repair_city_boots_forge
+    es: 'Forja 100%: Botas de cuero'
+    en: 'Forge 100%: Leather boots'
+  - key: item.frostpine_boots
+    es: Botas con crampones
+    en: Crampon boots
+  - key: recipe.frostpine_boots
+    es: Botas con crampones
+    en: Crampon boots
+  - key: description.frostpine_boots
+    es: Ropa aislante Frostpine. Tres y cinco piezas intactas activan bonos.
+    en: Frostpine insulation. Three and five unbroken pieces activate set bonuses.
+  - key: recipe.repair_frostpine_boots_camp
+    es: 'Kit 50%: Botas con crampones'
+    en: 'Kit 50%: Crampon boots'
+  - key: recipe.repair_frostpine_boots_forge
+    es: 'Forja 100%: Botas con crampones'
+    en: 'Forge 100%: Crampon boots'
+  - key: equipment.gloves
+    es: Guantes
+    en: Gloves
+  - key: item.city_gloves
+    es: Guantes de lana
+    en: Wool gloves
+  - key: recipe.city_gloves
+    es: Guantes de lana
+    en: Wool gloves
+  - key: description.city_gloves
+    es: "Ropa b\xE1sica. Equipa desde la mochila y compara sus estad\xEDsticas."
+    en: Basic clothing. Equip from the backpack and compare its stats.
+  - key: recipe.repair_city_gloves_camp
+    es: 'Kit 50%: Guantes de lana'
+    en: 'Kit 50%: Wool gloves'
+  - key: recipe.repair_city_gloves_forge
+    es: 'Forja 100%: Guantes de lana'
+    en: 'Forge 100%: Wool gloves'
+  - key: item.frostpine_gloves
+    es: Guantes de agarre
+    en: Grip gloves
+  - key: recipe.frostpine_gloves
+    es: Guantes de agarre
+    en: Grip gloves
+  - key: description.frostpine_gloves
+    es: Ropa aislante Frostpine. Tres y cinco piezas intactas activan bonos.
+    en: Frostpine insulation. Three and five unbroken pieces activate set bonuses.
+  - key: recipe.repair_frostpine_gloves_camp
+    es: 'Kit 50%: Guantes de agarre'
+    en: 'Kit 50%: Grip gloves'
+  - key: recipe.repair_frostpine_gloves_forge
+    es: 'Forja 100%: Guantes de agarre'
+    en: 'Forge 100%: Grip gloves'
+  - key: item.wolf_pelt
+    es: Piel de lobo
+    en: Wolf pelt
+  - key: description.wolf_pelt
+    es: Material de prendas Frostpine.
+    en: Frostpine clothing material.
+  - key: item.repair_kit
+    es: "Kit de reparaci\xF3n"
+    en: Repair kit
+  - key: description.repair_kit
+    es: "Repara media durabilidad m\xE1xima en una estaci\xF3n de campamento."
+    en: Repairs half the maximum durability at a camp station.
+  - key: recipe.repair_kit
+    es: "Kit de reparaci\xF3n"
+    en: Repair kit
+  - key: layer.jungle
+    es: Dosel del Deshielo
+    en: Weeping Jungle
+  - key: layer.basin
+    es: "Caldera \xC1rida"
+    en: Scorched Basin
+  - key: layer.caverns
+    es: Cavernas de Resonancia
+    en: Prism Caverns
+  - key: layer.meadow
+    es: "Jard\xEDn Enga\xF1oso"
+    en: Elysian Meadow
+  - key: layer.heartbeat
+    es: El Pulso Oscuro
+    en: The Heartbeat
+  - key: layer.final
+    es: Descenso Final
+    en: Final Descent
+  - key: camp.name_0
+    es: Refugio de Escarcha
+    en: Frostpine Refuge
+  - key: camp.name_1
+    es: Campamento 1
+    en: Camp 1
+  - key: camp.name_2
+    es: Campamento 2
+    en: Camp 2
+  - key: camp.name_3
+    es: Campamento 3
+    en: Camp 3
+  - key: camp.name_4
+    es: Campamento 4
+    en: Camp 4
+  - key: camp.name_5
+    es: Campamento 5
+    en: Camp 5
+  - key: camp.name_6
+    es: Campamento 6
+    en: Camp 6
+  - key: camp.use
+    es: '[E] Fundar / abrir campamento'
+    en: '[E] Found / open camp'
+  - key: camp.recover
+    es: '[E] Recuperar mochila'
+    en: '[E] Recover backpack'
+  - key: camp.help
+    es: "Pulsa una pila para transferirla. El campamento guarda, permite cocinar
+      y fija la reaparici\xF3n."
+    en: Click a stack to transfer it. Camps save, allow cooking and establish respawn.
+  - key: camp.stash
+    es: "Almac\xE9n del campamento"
+    en: Camp stash
+  - key: camp.empty
+    es: "Vac\xEDo"
+    en: Empty
+  - key: camp.stack
+    es: "{0}\n\xD7{1} \xB7 {2:0}%"
+    en: "{0}\n\xD7{1} \xB7 {2:0}%"
+  - key: camp.save
+    es: Guardar
+    en: Save
+  - key: camp.load
+    es: Cargar guardado
+    en: Load save
+  - key: camp.cook
+    es: Cocinar / fabricar
+    en: Cook / craft
+  - key: camp.transfer_failed
+    es: Sin espacio o fuera del campamento.
+    en: Storage full or camp out of reach.
+  - key: save.saved
+    es: "Expedici\xF3n guardada"
+    en: Expedition saved
+  - key: save.loaded
+    es: "Expedici\xF3n cargada"
+    en: Expedition loaded
+  - key: save.failed
+    es: "No se pudo guardar o cargar la expedici\xF3n."
+    en: Unable to save or load the expedition.
+  - key: npc.merchant
+    es: Mercader de Frostpine
+    en: Frostpine Merchant
+  - key: npc.smith
+    es: Herrera de Frostpine
+    en: Frostpine Smith
+  - key: npc.tailor
+    es: Sastre de Frostpine
+    en: Frostpine Tailor
+  - key: dialogue.merchant
+    es: "Trae reliquias: cuanto m\xE1s profundo su origen, m\xE1s pago. Aqu\xED puedes
+      reponer suministros y ropa."
+    en: 'Bring relics: the deeper their origin, the more I pay. Restock supplies
+      and clothing here.'
+  - key: dialogue.smith
+    es: "Conserva tus piezas rotas. Las reparo hasta su m\xE1ximo original a cambio
+      de monedas."
+    en: Keep broken gear. I restore it to its original maximum for coins.
+  - key: dialogue.tailor
+    es: "Trae los ingredientes de la receta. Confecciono armaduras para tu pr\xF3xima
+      capa."
+    en: Bring the recipe ingredients. I make armor for your next layer.
+  - key: shop.interact
+    es: '[E] Hablar / comerciar'
+    en: '[E] Talk / trade'
+  - key: shop.help
+    es: 'Izquierda: vender reliquias o reparar mochila. Derecha: comprar, reparar
+      equipo o confeccionar. El precio usa el origen de la reliquia.'
+    en: 'Left: sell relics or repair backpack. Right: buy, repair worn gear or tailor.
+      Relic prices use extraction origin.'
+  - key: shop.wallet
+    es: 'Monedas: {0}   Resonancia: {1}'
+    en: 'Coins: {0}   Resonance: {1}'
+  - key: shop.sell_row
+    es: "{0} \xD7{1}\nVender: {2}"
+    en: "{0} \xD7{1}\nSell: {2}"
+  - key: shop.repair_row
+    es: '{0}
+
+      Reparar: {2}'
+    en: '{0}
+
+      Repair: {2}'
+  - key: shop.buy_row
+    es: "{0} \xD7{1}\nComprar: {2}"
+    en: "{0} \xD7{1}\nBuy: {2}"
+  - key: shop.tailor_row
+    es: '{0}
+
+      {1}'
+    en: '{0}
+
+      {1}'
+  - key: shop.ingredient
+    es: "{0} \xD7{1}"
+    en: "{0} \xD7{1}"
+  - key: shop.separator
+    es: ', '
+    en: ', '
+  - key: shop.page
+    es: '{0} / {1}'
+    en: '{0} / {1}'
+  - key: shop.previous
+    es: Anterior
+    en: Previous
+  - key: shop.next
+    es: Siguiente
+    en: Next
+  - key: shop.failed
+    es: "Operaci\xF3n no disponible: revisa monedas, espacio, ingredientes y distancia."
+    en: 'Unavailable: check coins, capacity, ingredients and distance.'
+  - key: dialogue.advance
+    es: Saltar / seguir
+    en: Skip / next
+  - key: dialogue.merchant.detail
+    es: "Compro reliquias y recursos. Las reliquias valen m\xE1s cuanto m\xE1s hondo
+      las sacaste, y son lo que te hace crecer como explorador."
+    en: I buy relics and resources. Relics are worth more the deeper you dug them,
+      and they are what makes you grow as an explorer.
+  - key: dialogue.smith.detail
+    es: Repara antes de bajar. Una pieza rota conserva su peso y deja de protegerte.
+    en: Repair before descending. Broken armor retains its weight and stops protecting
+      you.
+  - key: dialogue.tailor.detail
+    es: "La resina a\xEDsla de la lluvia; la quitina protege del calor. Puedes mezclar
+      piezas."
+    en: Resin insulates against rain; chitin protects against heat. You can mix pieces.
+  - key: flow.title
+    es: Ecos de las Fauces Heladas
+    en: Echoes of the Frost Maw
+  - key: flow.paused
+    es: "Expedici\xF3n en pausa"
+    en: Expedition paused
+  - key: flow.dead
+    es: "Has ca\xEDdo"
+    en: You fell
+  - key: flow.help
+    es: "Contin\xFAa la expedici\xF3n o carga tu \xFAltimo guardado. Esc pausa; I
+      abre la mochila; E interact\xFAa. Guarda en un campamento."
+    en: Continue the expedition or load your last save. Esc pauses; I opens inventory;
+      E interacts. Save at a camp.
+  - key: flow.death_hint
+    es: "Tu mochila permanece donde ca\xEDste. Conservas la ropa, con desgaste adicional.
+      Vuelve a {0} o al refugio y recupera tu mochila."
+    en: Your backpack remains where you fell. Worn gear is retained with extra wear.
+      Return to {0} or the Hub and recover your backpack.
+  - key: flow.continue
+    es: "Continuar expedici\xF3n"
+    en: Continue expedition
+  - key: flow.respawn
+    es: "Reaparecer en \xFAltimo campamento"
+    en: Respawn at last camp
+  - key: flow.hub
+    es: Reaparecer en el refugio
+    en: Respawn at Hub
+  - key: flow.menu
+    es: "Volver al t\xEDtulo"
+    en: Return to title
+  - key: flow.language
+    es: "Espa\xF1ol / English"
+    en: "Espa\xF1ol / English"
+  - key: flow.effects
+    es: Alternar efectos reducidos
+    en: Toggle reduced effects
+  - key: item.resin
+    es: Resina de la selva
+    en: Jungle resin
+  - key: description.resin
+    es: Material impermeable cosechado con cuchillo en la selva.
+    en: Waterproof material harvested with a knife in the jungle.
+  - key: item.chitin
+    es: "Quitina f\xF3sil"
+    en: Fossil chitin
+  - key: description.chitin
+    es: "Placas de caparaz\xF3n extra\xEDdas con un pico en la caldera."
+    en: Shell plates extracted with a pickaxe in the basin.
+  - key: item.resin_head
+    es: Capucha de resina
+    en: Resin Hood
+  - key: description.resin_head
+    es: Impermeable. Conserva su aislamiento incluso con Mojado.
+    en: Waterproof. Retains insulation even while Wet.
+  - key: recipe.resin_head
+    es: Confeccionar Capucha de resina
+    en: Tailor Resin Hood
+  - key: recipe.repair_resin_head_camp
+    es: "Reparaci\xF3n de campamento: Capucha de resina"
+    en: 'Camp repair: Resin Hood'
+  - key: recipe.repair_resin_head_forge
+    es: "Reparaci\xF3n de ciudad: Capucha de resina"
+    en: 'City repair: Resin Hood'
+  - key: item.resin_torso
+    es: Chaqueta de resina
+    en: Resin Jacket
+  - key: description.resin_torso
+    es: Impermeable. Conserva su aislamiento incluso con Mojado.
+    en: Waterproof. Retains insulation even while Wet.
+  - key: recipe.resin_torso
+    es: Confeccionar Chaqueta de resina
+    en: Tailor Resin Jacket
+  - key: recipe.repair_resin_torso_camp
+    es: "Reparaci\xF3n de campamento: Chaqueta de resina"
+    en: 'Camp repair: Resin Jacket'
+  - key: recipe.repair_resin_torso_forge
+    es: "Reparaci\xF3n de ciudad: Chaqueta de resina"
+    en: 'City repair: Resin Jacket'
+  - key: item.resin_legs
+    es: "Pantal\xF3n de resina"
+    en: Resin Trousers
+  - key: description.resin_legs
+    es: Impermeable. Conserva su aislamiento incluso con Mojado.
+    en: Waterproof. Retains insulation even while Wet.
+  - key: recipe.resin_legs
+    es: "Confeccionar Pantal\xF3n de resina"
+    en: Tailor Resin Trousers
+  - key: recipe.repair_resin_legs_camp
+    es: "Reparaci\xF3n de campamento: Pantal\xF3n de resina"
+    en: 'Camp repair: Resin Trousers'
+  - key: recipe.repair_resin_legs_forge
+    es: "Reparaci\xF3n de ciudad: Pantal\xF3n de resina"
+    en: 'City repair: Resin Trousers'
+  - key: item.resin_boots
+    es: Botas de resina
+    en: Resin Boots
+  - key: description.resin_boots
+    es: Impermeable. Conserva su aislamiento incluso con Mojado.
+    en: Waterproof. Retains insulation even while Wet.
+  - key: recipe.resin_boots
+    es: Confeccionar Botas de resina
+    en: Tailor Resin Boots
+  - key: recipe.repair_resin_boots_camp
+    es: "Reparaci\xF3n de campamento: Botas de resina"
+    en: 'Camp repair: Resin Boots'
+  - key: recipe.repair_resin_boots_forge
+    es: "Reparaci\xF3n de ciudad: Botas de resina"
+    en: 'City repair: Resin Boots'
+  - key: item.resin_gloves
+    es: Guantes de resina
+    en: Resin Gloves
+  - key: description.resin_gloves
+    es: Impermeable. Conserva su aislamiento incluso con Mojado.
+    en: Waterproof. Retains insulation even while Wet.
+  - key: recipe.resin_gloves
+    es: Confeccionar Guantes de resina
+    en: Tailor Resin Gloves
+  - key: recipe.repair_resin_gloves_camp
+    es: "Reparaci\xF3n de campamento: Guantes de resina"
+    en: 'Camp repair: Resin Gloves'
+  - key: recipe.repair_resin_gloves_forge
+    es: "Reparaci\xF3n de ciudad: Guantes de resina"
+    en: 'City repair: Resin Gloves'
+  - key: item.chitin_head
+    es: Capucha de quitina
+    en: Chitin Hood
+  - key: description.chitin_head
+    es: "Resiste el calor. La capucha protege de la arena mientras est\xE1 intacta."
+    en: Resists heat. An unbroken hood protects against blowing sand.
+  - key: recipe.chitin_head
+    es: Confeccionar Capucha de quitina
+    en: Tailor Chitin Hood
+  - key: recipe.repair_chitin_head_camp
+    es: "Reparaci\xF3n de campamento: Capucha de quitina"
+    en: 'Camp repair: Chitin Hood'
+  - key: recipe.repair_chitin_head_forge
+    es: "Reparaci\xF3n de ciudad: Capucha de quitina"
+    en: 'City repair: Chitin Hood'
+  - key: item.chitin_torso
+    es: Chaqueta de quitina
+    en: Chitin Jacket
+  - key: description.chitin_torso
+    es: "Resiste el calor. La capucha protege de la arena mientras est\xE1 intacta."
+    en: Resists heat. An unbroken hood protects against blowing sand.
+  - key: recipe.chitin_torso
+    es: Confeccionar Chaqueta de quitina
+    en: Tailor Chitin Jacket
+  - key: recipe.repair_chitin_torso_camp
+    es: "Reparaci\xF3n de campamento: Chaqueta de quitina"
+    en: 'Camp repair: Chitin Jacket'
+  - key: recipe.repair_chitin_torso_forge
+    es: "Reparaci\xF3n de ciudad: Chaqueta de quitina"
+    en: 'City repair: Chitin Jacket'
+  - key: item.chitin_legs
+    es: "Pantal\xF3n de quitina"
+    en: Chitin Trousers
+  - key: description.chitin_legs
+    es: "Resiste el calor. La capucha protege de la arena mientras est\xE1 intacta."
+    en: Resists heat. An unbroken hood protects against blowing sand.
+  - key: recipe.chitin_legs
+    es: "Confeccionar Pantal\xF3n de quitina"
+    en: Tailor Chitin Trousers
+  - key: recipe.repair_chitin_legs_camp
+    es: "Reparaci\xF3n de campamento: Pantal\xF3n de quitina"
+    en: 'Camp repair: Chitin Trousers'
+  - key: recipe.repair_chitin_legs_forge
+    es: "Reparaci\xF3n de ciudad: Pantal\xF3n de quitina"
+    en: 'City repair: Chitin Trousers'
+  - key: item.chitin_boots
+    es: Botas de quitina
+    en: Chitin Boots
+  - key: description.chitin_boots
+    es: "Resiste el calor. La capucha protege de la arena mientras est\xE1 intacta."
+    en: Resists heat. An unbroken hood protects against blowing sand.
+  - key: recipe.chitin_boots
+    es: Confeccionar Botas de quitina
+    en: Tailor Chitin Boots
+  - key: recipe.repair_chitin_boots_camp
+    es: "Reparaci\xF3n de campamento: Botas de quitina"
+    en: 'Camp repair: Chitin Boots'
+  - key: recipe.repair_chitin_boots_forge
+    es: "Reparaci\xF3n de ciudad: Botas de quitina"
+    en: 'City repair: Chitin Boots'
+  - key: item.chitin_gloves
+    es: Guantes de quitina
+    en: Chitin Gloves
+  - key: description.chitin_gloves
+    es: "Resiste el calor. La capucha protege de la arena mientras est\xE1 intacta."
+    en: Resists heat. An unbroken hood protects against blowing sand.
+  - key: recipe.chitin_gloves
+    es: Confeccionar Guantes de quitina
+    en: Tailor Chitin Gloves
+  - key: recipe.repair_chitin_gloves_camp
+    es: "Reparaci\xF3n de campamento: Guantes de quitina"
+    en: 'Camp repair: Chitin Gloves'
+  - key: recipe.repair_chitin_gloves_forge
+    es: "Reparaci\xF3n de ciudad: Guantes de quitina"
+    en: 'City repair: Chitin Gloves'
+  - key: npc.cartographer
+    es: "Cart\xF3grafa de Frostpine"
+    en: Frostpine Cartographer
+  - key: npc.elder
+    es: "Anciano de la expedici\xF3n"
+    en: Expedition Elder
+  - key: dialogue.cartographer
+    es: El abismo cambia con la profundidad. Marca los campamentos antes de seguir
+      bajando.
+    en: The abyss changes with depth. Establish camps before descending further.
+  - key: dialogue.cartographer.detail
+    es: En la selva necesitas resina; en la caldera, quitina. Las cuerdas de un campamento
+      fundado permanecen al volver.
+    en: Use resin in the jungle and chitin in the basin. Founded camp ropes remain
+      when you return.
+  - key: dialogue.elder
+    es: No confundas el silencio con seguridad. Las capas inferiores conservan recuerdos
+      de otras expediciones.
+    en: Do not mistake silence for safety. The lower layers remember earlier expeditions.
+  - key: dialogue.elder.detail
+    es: Los prismas de memoria de las cavernas repiten un pulso. Escucha, pero prepara
+      el regreso.
+    en: Memory prisms in the caverns repeat a pulse. Listen, but prepare your return.
+  - key: story.help
+    es: "Saltar completa la l\xEDnea; pulsar de nuevo cambia al siguiente consejo.
+      Cierra para volver a la expedici\xF3n."
+    en: Skip reveals the line; press again for the next hint. Close to return to
+      your expedition.
+  - key: story.map
+    es: "0  Refugio: comercio, herrera, sastre y guardado\n1  Garganta helada: fr\xEDo,
+      hielo; set Frostpine\n2  Selva: lluvia, Mojado, resina y escalada m\xE1s costosa\n3 
+      Caldera: calor, sed \xD72, arena y quitina\n4  Cavernas: cristales desgastan
+      el pico \xD72; prismas de memoria\n5  Prado: refugios entre claros enga\xF1osos\n6 
+      El Latido: oscuridad y \xFAltimo campamento\n\nHay reliquias junto a cada campamento
+      profundo. Recuerda su valor de origen y reserva espacio para traerlas de vuelta."
+    en: "0  Hub: trade, smith, tailor and saving\n1  Gorge: cold, ice; Frostpine
+      gear\n2  Jungle: rain, Wet, resin and harder climbing\n3  Basin: heat, thirst
+      \xD72, sand and chitin\n4  Caverns: crystals wear pickaxes \xD72; memory prisms\n5 
+      Meadow: camps between deceptive clearings\n6  Heartbeat: darkness and the final
+      camp\n\nRelics await beside every deep camp. Remember their origin value and
+      leave room to bring them back."
+  - key: story.history
+    es: "Cada descenso deja un rastro. Las reliquias guardan su profundidad, y los
+      prismas guardan algo m\xE1s.\n\nFunda campamentos, conserva tus herramientas
+      y escucha los cambios de cada capa. Si caes, tu ropa vuelve contigo; tu mochila
+      espera donde la perdiste.\n\nLa Resonancia que ganes ser\xE1 \xFAtil al continuar
+      tu preparaci\xF3n en el \xE1rbol de habilidades."
+    en: 'Every descent leaves a trace. Relics retain their depth; prisms retain something
+      more.
+
+
+      Found camps, maintain your tools and listen to each layer. If
+      you fall, worn gear stays with you; your backpack waits where it was lost.
+
+
+      Earned
+      Resonance will support further preparation through the skill tree.'
+  - key: item.layer_1_relic
+    es: Reliquia de escarcha
+    en: Frost relic
+  - key: description.layer_1_relic
+    es: "Reliquia de una capa profunda. El mercader paga por su profundidad de extracci\xF3n
+      original."
+    en: A deep-biome relic. The merchant pays for its original extraction depth.
+  - key: item.layer_2_relic
+    es: Reliquia de resina
+    en: Resin relic
+  - key: description.layer_2_relic
+    es: "Reliquia de una capa profunda. El mercader paga por su profundidad de extracci\xF3n
+      original."
+    en: A deep-biome relic. The merchant pays for its original extraction depth.
+  - key: item.layer_3_relic
+    es: Reliquia de ceniza
+    en: Ash relic
+  - key: description.layer_3_relic
+    es: "Reliquia de una capa profunda. El mercader paga por su profundidad de extracci\xF3n
+      original."
+    en: A deep-biome relic. The merchant pays for its original extraction depth.
+  - key: item.memory_prism
+    es: Prisma de memoria
+    en: Memory prism
+  - key: description.memory_prism
+    es: "El prisma repite un pulso: el abismo recuerda a quienes descienden. Su precio
+      conserva la profundidad de extracci\xF3n."
+    en: 'The prism repeats a pulse: the abyss remembers those who descend. Its price
+      retains extraction depth.'
+  - key: item.layer_5_relic
+    es: Reliquia del prado
+    en: Meadow relic
+  - key: description.layer_5_relic
+    es: "Reliquia de una capa profunda. El mercader paga por su profundidad de extracci\xF3n
+      original."
+    en: A deep-biome relic. The merchant pays for its original extraction depth.
+  - key: item.layer_6_relic
+    es: Reliquia del pulso
+    en: Pulse relic
+  - key: description.layer_6_relic
+    es: "Reliquia de una capa profunda. El mercader paga por su profundidad de extracci\xF3n
+      original."
+    en: A deep-biome relic. The merchant pays for its original extraction depth.
+  - key: skill.frostlungs
+    es: Pulmones de Escarcha
+    en: Frost Lungs
+  - key: skill.description.frostlungs
+    es: "+20% de estamina m\xE1xima."
+    en: +20% maximum stamina.
+  - key: skill.resingrip
+    es: Agarre de Resina
+    en: Resin Grip
+  - key: skill.description.resingrip
+    es: Reduce un 50% el coste extra de escalar hielo o lluvia.
+    en: Halves the extra climbing cost caused by ice and rain.
+  - key: skill.verticalimpulse
+    es: Impulso Vertical
+    en: Vertical Impulse
+  - key: skill.description.verticalimpulse
+    es: El salto desde la pared cuesta un 35% menos.
+    en: Wall jumps cost 35% less stamina.
+  - key: skill.rapiddescent
+    es: "Descenso R\xE1pido"
+    en: Rapid Descent
+  - key: skill.description.rapiddescent
+    es: "Mant\xE9n correr y abajo al escalar para deslizarte r\xE1pido sin da\xF1o
+      de ca\xEDda mientras conservas el apoyo."
+    en: Hold sprint and down while climbing to slide rapidly without fall damage
+      while supported.
+  - key: skill.secondwind
+    es: Segundo Aliento
+    en: Second Wind
+  - key: skill.description.secondwind
+    es: "Al agotar estamina escalando, recupera el 50%. Enfriamiento: 5 minutos de
+      expedici\xF3n."
+    en: 'Recover 50% stamina when depleted while climbing. Cooldown: 5 expedition
+      minutes.'
+  - key: skill.slowmetabolism
+    es: Metabolismo Lento
+    en: Slow Metabolism
+  - key: skill.description.slowmetabolism
+    es: "Hambre y sed decaen un 20% m\xE1s despacio."
+    en: Hunger and thirst decay 20% slower.
+  - key: skill.smithhands
+    es: Manos de Herrero
+    en: Smith Hands
+  - key: skill.description.smithhands
+    es: "Herramientas, armas y armaduras fabricadas nacen con un 25% m\xE1s de durabilidad
+      m\xE1xima."
+    en: Crafted tools, weapons and armor start with 25% more maximum durability.
+  - key: skill.fieldpharmacology
+    es: "Farmacolog\xEDa de Campo"
+    en: Field Pharmacology
+  - key: skill.description.fieldpharmacology
+    es: "Las comidas y medicinas curan un 30% m\xE1s y detienen Hemorragia."
+    en: Meals and medicine heal 30% more and stop Bleeding.
+  - key: skill.precisestrike
+    es: Golpe Preciso
+    en: Precise Strike
+  - key: skill.description.precisestrike
+    es: Minar cristal gasta la mitad de durabilidad del pico.
+    en: Crystal mining uses half the pickaxe durability.
+  - key: skill.scrappermastery
+    es: "Maestr\xEDa Chatarrera"
+    en: Scrapper Mastery
+  - key: skill.description.scrappermastery
+    es: Romper herramientas, armas o armaduras recupera el 30% de sus materiales.
+      Las fracciones se acumulan; lo pendiente espera si no cabe.
+    en: Broken tools, weapons and armor recover 30% of their crafting materials.
+      Fractions accumulate; owed items wait for backpack space.
+  - key: skill.criticalimpact
+    es: "Impacto Cr\xEDtico"
+    en: Critical Impact
+  - key: skill.description.criticalimpact
+    es: "+15% de da\xF1o cuerpo a cuerpo contra fauna."
+    en: +15% melee damage against wildlife.
+  - key: skill.tannedskin
+    es: Piel Curtida
+    en: Tanned Skin
+  - key: skill.description.tannedskin
+    es: "Recibe un 20% menos de da\xF1o de criaturas de la Capa 5."
+    en: Take 20% less damage from Layer 5 creatures.
+  - key: skill.muffledstep
+    es: Paso Amortiguado
+    en: Muffled Step
+  - key: skill.description.muffledstep
+    es: "Caminar y escalar emiten un 40% menos de vibraci\xF3n."
+    en: Walking and climbing emit 40% less vibration.
+  - key: skill.cardiacsynchrony
+    es: "Sincron\xEDa Card\xEDaca"
+    en: Cardiac Synchrony
+  - key: skill.description.cardiacsynchrony
+    es: Desbloquea el indicador sincronizado del latido de la Capa 6.
+    en: Unlock the synchronized Layer 6 heartbeat indicator.
+  - key: skill.abyssexecutor
+    es: Ejecutor del Abismo
+    en: Abyss Executor
+  - key: skill.description.abyssexecutor
+    es: "Los golpes por la espalda o contra enemigos que no te detectan hacen da\xF1o
+      triple sin gastar durabilidad."
+    en: Rear attacks or strikes against unaware enemies deal triple damage without
+      spending durability.
+  - key: skill.shrine
+    es: '[E] Altar de Resonancia'
+    en: '[E] Resonance shrine'
+  - key: skill.title
+    es: "\xC1rbol de habilidades"
+    en: Skill tree
+  - key: skill.points
+    es: 'Resonancia: {0}'
+    en: 'Resonance: {0}'
+  - key: skill.cost
+    es: '{0} Resonancia'
+    en: '{0} Resonance'
+  - key: skill.branch.0
+    es: Alpinista del Abismo
+    en: Mountaineer
+  - key: skill.branch.1
+    es: Superviviente y Artesano
+    en: Survivor and Artisan
+  - key: skill.branch.2
+    es: Cazador Silencioso
+    en: Silent Hunter
+  - key: skill.state.0
+    es: Bloqueada
+    en: Locked
+  - key: skill.state.1
+    es: Disponible
+    en: Available
+  - key: skill.state.2
+    es: Aprendida
+    en: Unlocked
+  - key: skill.help
+    es: Aprende cada rama en orden. Selecciona un nodo para ver su efecto; vuelve
+      a pulsarlo para aprenderlo. Solo puedes aprender junto al altar.
+    en: Learn each branch in order. Select a node to inspect its effect; select it
+      again to unlock it. Stay near the shrine to learn.
+  - key: skill.node
+    es: "{0}\n{1} \xB7 {2}"
+    en: "{0}\n{1} \xB7 {2}"
+  - key: skill.learn
+    es: Aprender
+    en: Learn
+  - key: skill.detail
+    es: '{0} - {2} - {3}
+
+      {1}'
+    en: '{0} - {2} - {3}
+
+      {1}'
+  - key: skill.graph_help
+    es: Aprende cada rama en orden. Selecciona un nodo para ver su efecto y pulsa
+      Aprender para desbloquearlo. Solo puedes aprender junto al altar.
+    en: Learn each branch in order. Select a node to inspect its effect, then press
+      Learn to unlock it. Stay near the shrine to learn.
+  - key: combat.weapon
+    es: "[Clic / RT] {0} \xB7 {1}% \xB7 {2}\n[Q / D-pad derecha] Cambiar arma"
+    en: "[Click / RT] {0} \xB7 {1}% \xB7 {2}\n[Q / D-pad right] Cycle weapon"
+  - key: combat.no_weapon
+    es: 'Sin arma: fabrica una lanza o una ballesta'
+    en: 'No weapon: craft a spear or crossbow'
+  - key: combat.ready
+    es: Lista
+    en: Ready
+  - key: combat.hit
+    es: 'Impacto: {0:0.#}'
+    en: 'Hit: {0:0.#}'
+  - key: item.bow
+    es: "Ballesta de expedici\xF3n"
+    en: Expedition crossbow
+  - key: item.crystal_sword
+    es: Espada de cristal
+    en: Crystal sword
+  - key: description.bow
+    es: "Virotes de pr\xE1ctica reutilizables. Gasta estamina al disparar y durabilidad
+      al acertar."
+    en: Reusable practice bolts. Shooting spends stamina; hits spend durability.
+  - key: description.crystal_sword
+    es: "Hoja de aleaci\xF3n cristalina para fauna profunda."
+    en: Crystal-alloy blade for deep wildlife.
+  - key: recipe.bow
+    es: Fabricar ballesta
+    en: Craft crossbow
+  - key: recipe.crystal_sword
+    es: Fabricar espada de cristal
+    en: Craft crystal sword
+  - key: fauna.frost_wolf
+    es: Lobo de escarcha
+    en: Frost wolf
+  - key: fauna.white_raptor
+    es: Rapaz blanca
+    en: White raptor
+  - key: fauna.giant_insect
+    es: Insecto gigante
+    en: Giant insect
+  - key: fauna.tree_stalker
+    es: "Acechador arb\xF3reo"
+    en: Tree stalker
+  - key: fauna.rock_scorpion
+    es: "Escorpi\xF3n de roca"
+    en: Rock scorpion
+  - key: fauna.dune_worm
+    es: Gusano de duna
+    en: Dune worm
+  - key: fauna.mineral_golem
+    es: "G\xF3lem mineral"
+    en: Mineral golem
+  - key: fauna.sonic_bat
+    es: "Murci\xE9lago s\xF3nico"
+    en: Sonic bat
+  - key: fauna.floral_apex
+    es: Depredador alfa floral
+    en: Floral apex predator
+  - key: fauna.skin
+    es: "[E] Desollar cad\xE1ver"
+    en: '[E] Skin carcass'
+  - key: combat.disoriented
+    es: "Desorientaci\xF3n s\xF3nica: movimiento reducido"
+    en: 'Sonic disorientation: movement slowed'
+  - key: item.apex_pelt
+    es: Piel de depredador alfa
+    en: Apex pelt
+  - key: description.apex_pelt
+    es: Piel ligera para ropa resistente a hemorragias.
+    en: Light pelt for bleeding-resistant clothing.
+  - key: item.crystal_shard
+    es: Fragmento cristalino
+    en: Crystal shard
+  - key: description.crystal_shard
+    es: Placa mineral para armadura cristalina.
+    en: Mineral plate for crystal armor.
+  - key: item.crystal_head
+    es: Capucha cristalinos
+    en: Crystal Hood
+  - key: recipe.crystal_head
+    es: Confeccionar Capucha cristalinos
+    en: Tailor Crystal Hood
+  - key: description.crystal_head
+    es: 'Defensa alta. Torso y guantes reducen desgaste al minar cristal. Set 3/5:
+      defensa adicional.'
+    en: 'High defense. Torso and gloves reduce crystal mining wear. 3/5-piece set:
+      extra defense.'
+  - key: recipe.repair_crystal_head_camp
+    es: "Reparaci\xF3n de campamento: Capucha cristalinos"
+    en: 'Camp repair: Crystal Hood'
+  - key: recipe.repair_crystal_head_forge
+    es: "Reparaci\xF3n de ciudad: Capucha cristalinos"
+    en: 'City repair: Crystal Hood'
+  - key: item.crystal_torso
+    es: Coraza cristalinos
+    en: Crystal Torso
+  - key: recipe.crystal_torso
+    es: Confeccionar Coraza cristalinos
+    en: Tailor Crystal Torso
+  - key: description.crystal_torso
+    es: 'Defensa alta. Torso y guantes reducen desgaste al minar cristal. Set 3/5:
+      defensa adicional.'
+    en: 'High defense. Torso and gloves reduce crystal mining wear. 3/5-piece set:
+      extra defense.'
+  - key: recipe.repair_crystal_torso_camp
+    es: "Reparaci\xF3n de campamento: Coraza cristalinos"
+    en: 'Camp repair: Crystal Torso'
+  - key: recipe.repair_crystal_torso_forge
+    es: "Reparaci\xF3n de ciudad: Coraza cristalinos"
+    en: 'City repair: Crystal Torso'
+  - key: item.crystal_legs
+    es: "Pantal\xF3n cristalinos"
+    en: Crystal Trousers
+  - key: recipe.crystal_legs
+    es: "Confeccionar Pantal\xF3n cristalinos"
+    en: Tailor Crystal Trousers
+  - key: description.crystal_legs
+    es: 'Defensa alta. Torso y guantes reducen desgaste al minar cristal. Set 3/5:
+      defensa adicional.'
+    en: 'High defense. Torso and gloves reduce crystal mining wear. 3/5-piece set:
+      extra defense.'
+  - key: recipe.repair_crystal_legs_camp
+    es: "Reparaci\xF3n de campamento: Pantal\xF3n cristalinos"
+    en: 'Camp repair: Crystal Trousers'
+  - key: recipe.repair_crystal_legs_forge
+    es: "Reparaci\xF3n de ciudad: Pantal\xF3n cristalinos"
+    en: 'City repair: Crystal Trousers'
+  - key: item.crystal_boots
+    es: Botas cristalinos
+    en: Crystal Boots
+  - key: recipe.crystal_boots
+    es: Confeccionar Botas cristalinos
+    en: Tailor Crystal Boots
+  - key: description.crystal_boots
+    es: 'Defensa alta. Torso y guantes reducen desgaste al minar cristal. Set 3/5:
+      defensa adicional.'
+    en: 'High defense. Torso and gloves reduce crystal mining wear. 3/5-piece set:
+      extra defense.'
+  - key: recipe.repair_crystal_boots_camp
+    es: "Reparaci\xF3n de campamento: Botas cristalinos"
+    en: 'Camp repair: Crystal Boots'
+  - key: recipe.repair_crystal_boots_forge
+    es: "Reparaci\xF3n de ciudad: Botas cristalinos"
+    en: 'City repair: Crystal Boots'
+  - key: item.crystal_gloves
+    es: Guantes cristalinos
+    en: Crystal Gloves
+  - key: recipe.crystal_gloves
+    es: Confeccionar Guantes cristalinos
+    en: Tailor Crystal Gloves
+  - key: description.crystal_gloves
+    es: 'Defensa alta. Torso y guantes reducen desgaste al minar cristal. Set 3/5:
+      defensa adicional.'
+    en: 'High defense. Torso and gloves reduce crystal mining wear. 3/5-piece set:
+      extra defense.'
+  - key: recipe.repair_crystal_gloves_camp
+    es: "Reparaci\xF3n de campamento: Guantes cristalinos"
+    en: 'Camp repair: Crystal Gloves'
+  - key: recipe.repair_crystal_gloves_forge
+    es: "Reparaci\xF3n de ciudad: Guantes cristalinos"
+    en: 'City repair: Crystal Gloves'
+  - key: item.hunter_head
+    es: Capucha de cazador ligero
+    en: Light Hunter Hood
+  - key: recipe.hunter_head
+    es: Confeccionar Capucha de cazador ligero
+    en: Tailor Light Hunter Hood
+  - key: description.hunter_head
+    es: 'Poco peso y alta resistencia a hemorragias. Set 3/5: resistencia adicional.'
+    en: 'Low weight and high bleeding resistance. 3/5-piece set: extra resistance.'
+  - key: recipe.repair_hunter_head_camp
+    es: "Reparaci\xF3n de campamento: Capucha de cazador ligero"
+    en: 'Camp repair: Light Hunter Hood'
+  - key: recipe.repair_hunter_head_forge
+    es: "Reparaci\xF3n de ciudad: Capucha de cazador ligero"
+    en: 'City repair: Light Hunter Hood'
+  - key: item.hunter_torso
+    es: Coraza de cazador ligero
+    en: Light Hunter Torso
+  - key: recipe.hunter_torso
+    es: Confeccionar Coraza de cazador ligero
+    en: Tailor Light Hunter Torso
+  - key: description.hunter_torso
+    es: 'Poco peso y alta resistencia a hemorragias. Set 3/5: resistencia adicional.'
+    en: 'Low weight and high bleeding resistance. 3/5-piece set: extra resistance.'
+  - key: recipe.repair_hunter_torso_camp
+    es: "Reparaci\xF3n de campamento: Coraza de cazador ligero"
+    en: 'Camp repair: Light Hunter Torso'
+  - key: recipe.repair_hunter_torso_forge
+    es: "Reparaci\xF3n de ciudad: Coraza de cazador ligero"
+    en: 'City repair: Light Hunter Torso'
+  - key: item.hunter_legs
+    es: "Pantal\xF3n de cazador ligero"
+    en: Light Hunter Trousers
+  - key: recipe.hunter_legs
+    es: "Confeccionar Pantal\xF3n de cazador ligero"
+    en: Tailor Light Hunter Trousers
+  - key: description.hunter_legs
+    es: 'Poco peso y alta resistencia a hemorragias. Set 3/5: resistencia adicional.'
+    en: 'Low weight and high bleeding resistance. 3/5-piece set: extra resistance.'
+  - key: recipe.repair_hunter_legs_camp
+    es: "Reparaci\xF3n de campamento: Pantal\xF3n de cazador ligero"
+    en: 'Camp repair: Light Hunter Trousers'
+  - key: recipe.repair_hunter_legs_forge
+    es: "Reparaci\xF3n de ciudad: Pantal\xF3n de cazador ligero"
+    en: 'City repair: Light Hunter Trousers'
+  - key: item.hunter_boots
+    es: Botas de cazador ligero
+    en: Light Hunter Boots
+  - key: recipe.hunter_boots
+    es: Confeccionar Botas de cazador ligero
+    en: Tailor Light Hunter Boots
+  - key: description.hunter_boots
+    es: 'Poco peso y alta resistencia a hemorragias. Set 3/5: resistencia adicional.'
+    en: 'Low weight and high bleeding resistance. 3/5-piece set: extra resistance.'
+  - key: recipe.repair_hunter_boots_camp
+    es: "Reparaci\xF3n de campamento: Botas de cazador ligero"
+    en: 'Camp repair: Light Hunter Boots'
+  - key: recipe.repair_hunter_boots_forge
+    es: "Reparaci\xF3n de ciudad: Botas de cazador ligero"
+    en: 'City repair: Light Hunter Boots'
+  - key: item.hunter_gloves
+    es: Guantes de cazador ligero
+    en: Light Hunter Gloves
+  - key: recipe.hunter_gloves
+    es: Confeccionar Guantes de cazador ligero
+    en: Tailor Light Hunter Gloves
+  - key: description.hunter_gloves
+    es: 'Poco peso y alta resistencia a hemorragias. Set 3/5: resistencia adicional.'
+    en: 'Low weight and high bleeding resistance. 3/5-piece set: extra resistance.'
+  - key: recipe.repair_hunter_gloves_camp
+    es: "Reparaci\xF3n de campamento: Guantes de cazador ligero"
+    en: 'Camp repair: Light Hunter Gloves'
+  - key: recipe.repair_hunter_gloves_forge
+    es: "Reparaci\xF3n de ciudad: Guantes de cazador ligero"
+    en: 'City repair: Light Hunter Gloves'
+  - key: combat.weapon_controls
+    es: "[Clic derecho / RT] {0} \xB7 {1}% \xB7 {2}\n[R / D-pad derecha] Cambiar
+      arma"
+    en: "[Right click / RT] {0} \xB7 {1}% \xB7 {2}\n[R / D-pad right] Cycle weapon"
+  - key: combat.target_health
+    es: '{0:0} / {1:0}'
+    en: '{0:0} / {1:0}'
+  - key: combat.dummy
+    es: "Mu\xF1eco de pr\xE1ctica"
+    en: Practice dummy
+  - key: combat.condition
+    es: 'Durabilidad: {0:0}%'
+    en: 'Durability: {0:0}%'
+  - key: combat.controls
+    es: "Clic derecho / RT: atacar (combo x3) \xB7 Ballesta: mantener apunta, soltar
+      dispara\nQ / LB: rodar (invulnerable al inicio) \xB7 Shift en pared: impulso\nR
+      / D-pad derecha: cambiar arma"
+    en: "Right click / RT: attack (3-hit combo) \xB7 Crossbow: hold to aim, release
+      to fire\nQ / LB: roll (invulnerable early) \xB7 Shift on a wall: climb dash\nR
+      / D-pad right: cycle weapon"
+  - key: combat.hit_amount
+    es: 'Impacto: {0:0.0}'
+    en: 'Hit: {0:0.0}'
+  - key: heartbeat.hud
+    es: "Sincron\xEDa card\xEDaca"
+    en: Cardiac Synchrony
+  - key: ending.victory
+    es: "El coraz\xF3n del abismo"
+    en: The Heart of the Abyss
+  - key: ending.credits
+    es: "Has cruzado el \xFAltimo umbral. El Latido guarda la memoria de quienes
+      descendieron antes que t\xFA.\n\nECHOES OF THE FROST MAW\nDise\xF1o, programaci\xF3n
+      y mundo: Project Frost Maw\nGracias por jugar."
+    en: 'You crossed the final threshold. The Heartbeat holds the memory of those
+      who descended before you.
+
+
+      ECHOES OF THE FROST MAW
+
+      Design, programming
+      and world: Project Frost Maw
+
+      Thank you for playing.'
+  - key: ending.cinematic
+    es: 'Cada latido guarda una memoria.
+
+      Ahora formas parte de ella.'
+    en: 'Every heartbeat holds a memory.
+
+      Now you are part of it.'
+  - key: blind.name
+    es: Cazador ciego
+    en: Blind Hunter
+  - key: guardian.name
+    es: "Guardi\xE1n del Latido"
+    en: Heartbeat Guardian
+  - key: guardian.phase2
+    es: "Guardi\xE1n: el latido se acelera"
+    en: 'Guardian: the heartbeat quickens'
+  - key: guardian.phase3
+    es: "Guardi\xE1n: al\xE9jate de la onda"
+    en: 'Guardian: avoid the slam wave'
+  - key: guardian.defeated
+    es: "El Guardi\xE1n ha ca\xEDdo. El conducto sigue abierto."
+    en: The Guardian has fallen. The shaft remains open.
+  - key: item.silent_head
+    es: Capucha del abismo silente
+    en: Silent Abyss Hood
+  - key: recipe.silent_head
+    es: 'Confeccionar: Capucha silente'
+    en: Tailor Silent Hood
+  - key: description.silent_head
+    es: "Aislamiento impermeable. Botas y pantal\xF3n amortiguan las vibraciones.
+      Set completo: 60 de calor y 75% de amortiguaci\xF3n."
+    en: 'Waterproof insulation. Boots and trousers damp vibration. Full set: 60 warmth
+      and 75% damping.'
+  - key: recipe.repair_silent_head_camp
+    es: 'Reparar en campamento: Capucha silente'
+    en: 'Camp repair: Silent Hood'
+  - key: recipe.repair_silent_head_forge
+    es: 'Reparar en ciudad: Capucha silente'
+    en: 'City repair: Silent Hood'
+  - key: item.silent_torso
+    es: Torso del abismo silente
+    en: Silent Abyss Torso
+  - key: recipe.silent_torso
+    es: 'Confeccionar: Torso silente'
+    en: Tailor Silent Torso
+  - key: description.silent_torso
+    es: "Aislamiento impermeable. Botas y pantal\xF3n amortiguan las vibraciones.
+      Set completo: 60 de calor y 75% de amortiguaci\xF3n."
+    en: 'Waterproof insulation. Boots and trousers damp vibration. Full set: 60 warmth
+      and 75% damping.'
+  - key: recipe.repair_silent_torso_camp
+    es: 'Reparar en campamento: Torso silente'
+    en: 'Camp repair: Silent Torso'
+  - key: recipe.repair_silent_torso_forge
+    es: 'Reparar en ciudad: Torso silente'
+    en: 'City repair: Silent Torso'
+  - key: item.silent_legs
+    es: "Pantal\xF3n del abismo silente"
+    en: Silent Abyss Trousers
+  - key: recipe.silent_legs
+    es: "Confeccionar: Pantal\xF3n silente"
+    en: Tailor Silent Trousers
+  - key: description.silent_legs
+    es: "Aislamiento impermeable. Botas y pantal\xF3n amortiguan las vibraciones.
+      Set completo: 60 de calor y 75% de amortiguaci\xF3n."
+    en: 'Waterproof insulation. Boots and trousers damp vibration. Full set: 60 warmth
+      and 75% damping.'
+  - key: recipe.repair_silent_legs_camp
+    es: "Reparar en campamento: Pantal\xF3n silente"
+    en: 'Camp repair: Silent Trousers'
+  - key: recipe.repair_silent_legs_forge
+    es: "Reparar en ciudad: Pantal\xF3n silente"
+    en: 'City repair: Silent Trousers'
+  - key: item.silent_boots
+    es: Botas del abismo silente
+    en: Silent Abyss Boots
+  - key: recipe.silent_boots
+    es: 'Confeccionar: Botas silente'
+    en: Tailor Silent Boots
+  - key: description.silent_boots
+    es: "Aislamiento impermeable. Botas y pantal\xF3n amortiguan las vibraciones.
+      Set completo: 60 de calor y 75% de amortiguaci\xF3n."
+    en: 'Waterproof insulation. Boots and trousers damp vibration. Full set: 60 warmth
+      and 75% damping.'
+  - key: recipe.repair_silent_boots_camp
+    es: 'Reparar en campamento: Botas silente'
+    en: 'Camp repair: Silent Boots'
+  - key: recipe.repair_silent_boots_forge
+    es: 'Reparar en ciudad: Botas silente'
+    en: 'City repair: Silent Boots'
+  - key: item.silent_gloves
+    es: Guantes del abismo silente
+    en: Silent Abyss Gloves
+  - key: recipe.silent_gloves
+    es: 'Confeccionar: Guantes silente'
+    en: Tailor Silent Gloves
+  - key: description.silent_gloves
+    es: "Aislamiento impermeable. Botas y pantal\xF3n amortiguan las vibraciones.
+      Set completo: 60 de calor y 75% de amortiguaci\xF3n."
+    en: 'Waterproof insulation. Boots and trousers damp vibration. Full set: 60 warmth
+      and 75% damping.'
+  - key: recipe.repair_silent_gloves_camp
+    es: 'Reparar en campamento: Guantes silente'
+    en: 'Camp repair: Silent Gloves'
+  - key: recipe.repair_silent_gloves_forge
+    es: 'Reparar en ciudad: Guantes silente'
+    en: 'City repair: Silent Gloves'
+  - key: heartbeat.controls
+    es: "Ctrl: agacharse y amortiguar pasos. El pico del latido amplifica el ruido
+      \xD73.\nF1: teleport 6 / endgame / resonance all\nEl conducto central permanece
+      abierto: puedes evadir al Guardi\xE1n."
+    en: "Ctrl: crouch and damp footsteps. Heartbeat peaks amplify noise \xD73.\nF1:
+      teleport 6 / endgame / resonance all\nThe central shaft remains open: you can
+      evade the Guardian."
+  - key: combat.reloading
+    es: "Recargando\u2026"
+    en: "Reloading\u2026"
+  - key: titan.frost_mammoth
+    es: Mamut de escarcha antiguo
+    en: Ancient frost mammoth
+  - key: titan.canopy_serpent
+    es: Serpiente del dosel
+    en: Canopy serpent
+  - key: titan.sand_leviathan
+    es: "Leviat\xE1n de las arenas"
+    en: Sand leviathan
+  - key: titan.crystal_spider
+    es: "Ara\xF1a de prisma"
+    en: Prism spider
+  - key: titan.corolla_stag
+    es: Ciervo corola
+    en: Corolla stag
+  - key: hud.help_title
+    es: Controles
+    en: Controls
+  - key: hud.help_hint
+    es: "H  \xB7  Controles"
+    en: "H  \xB7  Controls"
+  - key: hud.depth_short
+    es: <mspace=46>{0:0}</mspace>
+    en: <mspace=46>{0:0}</mspace>
+  - key: hud.depth_unit
+    es: m
+    en: m
+  - key: menu.backdrop
+    es: 'Fondo: {0}'
+    en: 'Backdrop: {0}'
+  - key: flow.newgame
+    es: "Nueva expedici\xF3n"
+    en: New expedition
+  - key: flow.options
+    es: Opciones
+    en: Options
+  - key: flow.quit
+    es: Salir del juego
+    en: Quit game
+  - key: flow.help_title
+    es: "Contin\xFAa tu expedici\xF3n guardada o empieza una nueva. Los ajustes de
+      sonido, gr\xE1ficos y fondo est\xE1n en Opciones."
+    en: Continue your saved expedition or start a new one. Sound, graphics and backdrop
+      settings are in Options.
+  - key: flow.extreme_dead
+    es: "Fin de la expedici\xF3n"
+    en: Expedition over
+  - key: flow.extreme_help
+    es: 'En modo Extremo solo hay una vida. El abismo se ha quedado con tu historia:
+      la partida guardada ha sido borrada.'
+    en: 'Extreme mode has a single life. The abyss has kept your story: the save
+      has been erased.'
+  - key: flow.extreme_title
+    es: "Volver al t\xEDtulo"
+    en: Return to title
+  - key: settings.title
+    es: Opciones
+    en: Options
+  - key: settings.close
+    es: Cerrar
+    en: Close
+  - key: settings.tab.sound
+    es: Sonido
+    en: Sound
+  - key: settings.tab.graphics
+    es: "Gr\xE1ficos"
+    en: Graphics
+  - key: settings.tab.backdrop
+    es: Fondo
+    en: Backdrop
+  - key: settings.tab.general
+    es: General
+    en: General
+  - key: settings.master
+    es: Volumen general
+    en: Master volume
+  - key: settings.music
+    es: "M\xFAsica"
+    en: Music
+  - key: settings.effects
+    es: Efectos
+    en: Effects
+  - key: settings.ambience
+    es: Ambiente
+    en: Ambience
+  - key: settings.quality
+    es: Calidad
+    en: Quality
+  - key: settings.resolution
+    es: "Resoluci\xF3n"
+    en: Resolution
+  - key: settings.fullscreen
+    es: Pantalla completa
+    en: Fullscreen
+  - key: settings.vsync
+    es: "Sincronizaci\xF3n vertical"
+    en: V-Sync
+  - key: settings.framecap
+    es: "L\xEDmite de FPS"
+    en: Frame cap
+  - key: settings.language
+    es: Idioma
+    en: Language
+  - key: settings.reduced
+    es: Efectos de pantalla reducidos
+    en: Reduced screen effects
+  - key: settings.tutorials
+    es: Mostrar tutoriales
+    en: Show tutorials
+  - key: settings.sensitivity
+    es: "Sensibilidad de c\xE1mara"
+    en: Camera sensitivity
+  - key: settings.on
+    es: "S\xED"
+    en: On
+  - key: settings.off
+    es: No
+    en: Off
+  - key: settings.unlimited
+    es: "Sin l\xEDmite"
+    en: Unlimited
+  - key: settings.quality.0
+    es: Baja
+    en: Low
+  - key: settings.quality.1
+    es: Media
+    en: Medium
+  - key: settings.quality.2
+    es: Alta
+    en: High
+  - key: settings.quality.3
+    es: Ultra
+    en: Ultra
+  - key: settings.backdrop_help
+    es: "Elige la escena fija de cada capa que se ve detr\xE1s del men\xFA principal."
+    en: Pick the still scene of a layer shown behind the title menu.
+  - key: newgame.title
+    es: "Nueva expedici\xF3n"
+    en: New expedition
+  - key: newgame.difficulty.0
+    es: "F\xE1cil"
+    en: Easy
+  - key: newgame.difficulty.1
+    es: Normal
+    en: Normal
+  - key: newgame.difficulty.2
+    es: "Dif\xEDcil"
+    en: Hard
+  - key: newgame.desc.0
+    es: "<b>F\xE1cil</b>\nRecibes menos da\xF1o, el hambre y la sed bajan m\xE1s
+      lento y la fauna es m\xE1s d\xE9bil."
+    en: '<b>Easy</b>
+
+      Less damage taken, slower hunger and thirst, weaker wildlife.'
+  - key: newgame.desc.1
+    es: '<b>Normal</b>
+
+      El abismo tal y como fue pensado: exigente pero justo.'
+    en: '<b>Normal</b>
+
+      The abyss as intended: demanding but fair.'
+  - key: newgame.desc.2
+    es: "<b>Dif\xEDcil</b>\nM\xE1s da\xF1o, m\xE1s desgaste y criaturas m\xE1s feroces.
+      Algo m\xE1s de experiencia."
+    en: '<b>Hard</b>
+
+      More damage, faster drain and fiercer creatures. A little
+      more experience.'
+  - key: newgame.extreme
+    es: 'Extremo: una sola vida'
+    en: 'Extreme: a single life'
+  - key: newgame.warning
+    es: "Dificultad elegida: {0}. <color=#E8A33C>No podr\xE1s cambiarla despu\xE9s.</color>
+      Empezar sustituye la partida guardada actual."
+    en: 'Chosen difficulty: {0}. <color=#E8A33C>It cannot be changed later.</color>
+      Starting replaces the current save.'
+  - key: newgame.extreme_warning
+    es: "<color=#E05A4A>Extremo: si mueres, la expedici\xF3n termina y la partida
+      se borra.</color>"
+    en: '<color=#E05A4A>Extreme: if you die, the expedition ends and the save is
+      erased.</color>'
+  - key: newgame.begin
+    es: Comenzar el descenso
+    en: Begin the descent
+  - key: newgame.back
+    es: Volver
+    en: Back
+  - key: intro.1
+    es: 'Durante siglos, el pueblo de Frostpine ha vivido al borde de las Fauces
+      Heladas,
+
+      un abismo tan hondo que nadie ha vuelto de su fondo.'
+    en: 'For centuries, the village of Frostpine has lived on the edge of the Frost
+      Maw,
+
+      an abyss so deep that no one has returned from its bottom.'
+  - key: intro.2
+    es: "Sus pinos crecen sobre la nieve perpetua. Sus casas miran hacia abajo.\nCada
+      familia guarda una reliquia, una cuerda vieja, un nombre que no regres\xF3."
+    en: 'Its pines grow on eternal snow. Its houses face downward.
+
+      Every family
+      keeps a relic, an old rope, a name that never came back.'
+  - key: intro.3
+    es: "Dicen que el abismo respira. Que cada capa cambia el aire, el clima y las
+      reglas,\ny que lo que sube de ah\xED abajo vale m\xE1s cuanto m\xE1s hondo
+      lo encontraste."
+    en: 'They say the abyss breathes. That every layer changes the air, the weather
+      and the rules,
+
+      and that whatever comes up is worth more the deeper you
+      found it.'
+  - key: intro.4
+    es: 'Los exploradores venden lo que traen, reparan sus cuerdas y vuelven a bajar.
+
+      Nadie
+      en Frostpine ha dejado nunca de mirar hacia el fondo.'
+    en: 'Explorers sell what they bring back, mend their ropes and descend again.
+
+      No
+      one in Frostpine has ever stopped looking toward the bottom.'
+  - key: intro.5
+    es: "T\xFA acabas de recibir tu primera cuerda.\nEres un explorador novato, con
+      las manos fr\xEDas y el coraz\xF3n acelerado."
+    en: 'You have just received your first rope.
+
+      You are a rookie explorer,
+      with cold hands and a racing heart.'
+  - key: intro.6
+    es: "Hoy bajaste por primera vez a la Garganta de Escarcha.\nEl abismo te espera.
+      Y t\xFA, como todos, quieres saber qu\xE9 hay m\xE1s abajo."
+    en: 'Today you climbed down into the Frost Gorge for the first time.
+
+      The
+      abyss is waiting. And you, like everyone, want to know what lies below.'
+  - key: intro.skip
+    es: "Enter: siguiente \xB7 Esc: saltar"
+    en: "Enter: next \xB7 Esc: skip"
+  - key: tutorial.move
+    es: Moverse
+    en: Movement
+  - key: tutorial.move.body
+    es: Explora la garganta con cuidado. Correr gasta estamina.
+    en: Explore the gorge carefully. Sprinting spends stamina.
+  - key: tutorial.move.keys
+    es: "[WASD] Moverse   [Rat\xF3n] C\xE1mara   [Espacio] Saltar   [Shift] Correr  
+      [Ctrl] Agacharse"
+    en: '[WASD] Move   [Mouse] Camera   [Space] Jump   [Shift] Sprint   [Ctrl] Crouch'
+  - key: tutorial.quest
+    es: Tu primer encargo
+    en: Your first task
+  - key: tutorial.quest.body
+    es: Vuelve al pueblo de Frostpine, arriba en el borde, y habla con el anciano.
+      Sigue el encargo marcado en la esquina superior izquierda.
+    en: Return to Frostpine village, up on the rim, and talk to the Elder. Follow
+      the task shown in the top-left corner.
+  - key: tutorial.quest.keys
+    es: '[E] Hablar'
+    en: '[E] Talk'
+  - key: tutorial.climb
+    es: Escalar
+    en: Climbing
+  - key: tutorial.climb.body
+    es: 'Puedes trepar casi cualquier roca. Escalar consume estamina: si se agota,
+      te sueltas.'
+    en: 'You can climb almost any rock. Climbing drains stamina: when it runs out,
+      you let go.'
+  - key: tutorial.climb.keys
+    es: '[Clic izq.] Agarrarse   [WASD] Trepar   [Espacio] Impulso   [Q] Soltarse'
+    en: '[Left click] Grab   [WASD] Climb   [Space] Leap   [Q] Let go'
+  - key: tutorial.stamina
+    es: Estamina
+    en: Stamina
+  - key: tutorial.stamina.body
+    es: "El c\xEDrculo verde es tu aliento. Descansa en suelo firme o en un pit\xF3n
+      para recuperarlo."
+    en: The green ring is your breath. Rest on solid ground or on a piton to recover
+      it.
+  - key: tutorial.stamina.keys
+    es: Deja de correr o escalar para recuperar
+    en: Stop sprinting or climbing to recover
+  - key: tutorial.piton
+    es: Pitones
+    en: Pitons
+  - key: tutorial.piton.body
+    es: "Clava un pit\xF3n en la pared para descansar sin gastar estamina y descender
+      de forma controlada."
+    en: Drive a piton into the wall to rest without spending stamina and descend
+      under control.
+  - key: tutorial.piton.keys
+    es: "[P] Clavar pit\xF3n"
+    en: '[P] Place piton'
+  - key: tutorial.slide
+    es: Pendientes
+    en: Slopes
+  - key: tutorial.slide.body
+    es: "Las laderas inclinadas te hacen deslizar. Una ca\xEDda larga al final puede
+      herirte."
+    en: Steep slopes make you slide. A long drop at the end can hurt you.
+  - key: tutorial.slide.keys
+    es: '[WASD] Dirigir el deslizamiento'
+    en: '[WASD] Steer the slide'
+  - key: tutorial.gather
+    es: Recolectar
+    en: Gathering
+  - key: tutorial.gather.body
+    es: Mina, corta y recoge recursos. Cada herramienta se desgasta con el uso.
+    en: Mine, chop and pick resources. Every tool wears down with use.
+  - key: tutorial.gather.keys
+    es: '[E] Extraer   [Rueda] Cambiar herramienta'
+    en: '[E] Extract   [Wheel] Switch tool'
+  - key: tutorial.inventory
+    es: Mochila
+    en: Backpack
+  - key: tutorial.inventory.body
+    es: "Lo que recoges pesa. Una mochila cargada te frena y cansa m\xE1s al escalar."
+    en: What you pick up has weight. A heavy backpack slows you and tires you when
+      climbing.
+  - key: tutorial.inventory.keys
+    es: "[I] Abrir mochila y equipo   [1-4] Consumibles r\xE1pidos"
+    en: '[I] Open backpack and gear   [1-4] Quick consumables'
+  - key: tutorial.combat
+    es: Fauna hostil
+    en: Hostile wildlife
+  - key: tutorial.combat.body
+    es: Algunas criaturas atacan al verte. Las aves atacan en picado desde el cielo.
+    en: Some creatures attack on sight. Birds dive at you from the sky.
+  - key: tutorial.combat.keys
+    es: '[Clic der.] Atacar   [R] Cambiar arma   [Q] Esquivar'
+    en: '[Right click] Attack   [R] Switch weapon   [Q] Dodge'
+  - key: tutorial.skin
+    es: Desollar
+    en: Skinning
+  - key: tutorial.skin.body
+    es: "Usa el cuchillo con las presas ca\xEDdas para obtener carne y pieles."
+    en: Use your knife on fallen prey to get meat and pelts.
+  - key: tutorial.skin.keys
+    es: '[E] Desollar'
+    en: '[E] Skin'
+  - key: tutorial.cold
+    es: "Fr\xEDo"
+    en: Cold
+  - key: tutorial.cold.body
+    es: "La ropa abriga. Si el term\xF3metro baja, el hambre sube y llega la hipotermia.
+      Busca un campamento o mejor ropa."
+    en: Clothing keeps you warm. If the thermometer drops, hunger rises and hypothermia
+      follows. Find a camp or better clothes.
+  - key: tutorial.cold.keys
+    es: "Mira el term\xF3metro arriba a la derecha"
+    en: Watch the thermometer, top right
+  - key: tutorial.heat
+    es: Calor
+    en: Heat
+  - key: tutorial.heat.body
+    es: El calor duplica la sed. Busca ropa que resista el calor.
+    en: Heat doubles thirst. Look for heat-resistant clothing.
+  - key: tutorial.heat.keys
+    es: 'Bebe agua con [1-4]'
+    en: 'Drink water with [1-4]'
+  - key: tutorial.camp
+    es: Campamentos
+    en: Camps
+  - key: tutorial.camp.body
+    es: "Las fogatas fijas son tu refugio: guardas, cocinas, almacenas y reapareces
+      aqu\xED."
+    en: 'Fixed campfires are your refuge: save, cook, store and respawn here.'
+  - key: tutorial.camp.keys
+    es: '[E] Usar campamento'
+    en: '[E] Use camp'
+  - key: tutorial.camp_founded
+    es: Campamento fundado
+    en: Camp founded
+  - key: tutorial.camp_founded.body
+    es: "Si mueres reaparecer\xE1s aqu\xED. Tu mochila quedar\xE1 donde ca\xEDste."
+    en: If you die you respawn here. Your backpack stays where you fell.
+  - key: tutorial.camp_founded.keys
+    es: 
+    en: 
+  - key: tutorial.depth
+    es: Profundidad
+    en: Depth
+  - key: tutorial.depth.body
+    es: "El contador de arriba marca tus metros. Cuanto m\xE1s hondo extraes una
+      reliquia, m\xE1s vale."
+    en: The counter above shows your meters. The deeper you extract a relic, the
+      more it is worth.
+  - key: tutorial.depth.keys
+    es: 
+    en: 
+  - key: tutorial.relic
+    es: Reliquia
+    en: Relic
+  - key: tutorial.relic.body
+    es: "Las reliquias son lo \xFAnico que da experiencia (adem\xE1s de los encargos).
+      V\xE9ndelas en el pueblo."
+    en: Relics are the only thing that grants experience (besides tasks). Sell them
+      in the village.
+  - key: tutorial.relic.keys
+    es: 
+    en: 
+  - key: tutorial.level
+    es: "\xA1Subiste de nivel!"
+    en: Level up!
+  - key: tutorial.level.body
+    es: "Cada nivel te da Puntos de Resonancia. G\xE1stalos en el santuario del pueblo,
+      en el \xE1rbol de habilidades."
+    en: Each level grants Resonance Points. Spend them at the village shrine, in
+      the skill tree.
+  - key: tutorial.level.keys
+    es: 
+    en: 
+  - key: tutorial.quests
+    es: Encargos del anciano
+    en: Elder's tasks
+  - key: tutorial.quests.body
+    es: "Acepta encargos, c\xFAmplelos en el abismo y vuelve para entregarlos. Dan
+      experiencia, monedas y objetos."
+    en: Accept tasks, complete them in the abyss and come back to hand them in. They
+      grant experience, coins and items.
+  - key: tutorial.quests.keys
+    es: 
+    en: 
+  - key: tutorial.elder_return
+    es: Encargo listo
+    en: Task ready
+  - key: tutorial.elder_return.body
+    es: Tienes un encargo que entregar o uno nuevo disponible. Habla con el anciano.
+    en: You have a task to hand in or a new one available. Talk to the Elder.
+  - key: tutorial.elder_return.keys
+    es: 
+    en: 
+  - key: tutorial.hub
+    es: Frostpine
+    en: Frostpine
+  - key: tutorial.hub.body
+    es: "Bienvenido de vuelta. El pueblo vive del abismo: aqu\xED vendes, compras,
+      reparas y te preparas."
+    en: 'Welcome back. The village lives off the abyss: here you sell, buy, repair
+      and get ready.'
+  - key: tutorial.hub.keys
+    es: 
+    en: 
+  - key: tutorial.hub.elder
+    es: El anciano
+    en: The Elder
+  - key: tutorial.hub.elder.body
+    es: En su casa grande, al este de la plaza. Da los encargos y conoce la historia
+      del abismo.
+    en: In the large lodge east of the square. Gives tasks and knows the abyss's
+      history.
+  - key: tutorial.hub.elder.keys
+    es: 
+    en: 
+  - key: tutorial.hub.merchant
+    es: Puesto del mercader
+    en: Merchant post
+  - key: tutorial.hub.merchant.body
+    es: Al oeste de la plaza. Compra reliquias y recursos y vende provisiones.
+    en: West of the square. Buys relics and resources, sells supplies.
+  - key: tutorial.hub.merchant.keys
+    es: 
+    en: 
+  - key: tutorial.hub.smith
+    es: Forja
+    en: Forge
+  - key: tutorial.hub.smith.body
+    es: En el centro. El herrero repara herramientas, armas y armaduras.
+    en: In the centre. The smith repairs tools, weapons and armor.
+  - key: tutorial.hub.smith.keys
+    es: 
+    en: 
+  - key: tutorial.hub.tailor
+    es: "Sastrer\xEDa"
+    en: Tailor
+  - key: tutorial.hub.tailor.body
+    es: Al este de la forja. Confecciona ropa de abrigo y equipo para cada capa.
+    en: East of the forge. Sews warm clothing and gear for every layer.
+  - key: tutorial.hub.tailor.keys
+    es: 
+    en: 
+  - key: tutorial.hub.cartographer
+    es: "Torre del cart\xF3grafo"
+    en: Cartographer tower
+  - key: tutorial.hub.cartographer.body
+    es: "En el borde del cr\xE1ter. Sabe d\xF3nde est\xE1n los campamentos y pasos
+      de cada capa."
+    en: On the crater rim. Knows where each layer's camps and passages are.
+  - key: tutorial.hub.cartographer.keys
+    es: 
+    en: 
+  - key: tutorial.hub.shrine
+    es: Santuario de Resonancia
+    en: Resonance shrine
+  - key: tutorial.hub.shrine.body
+    es: "Al noroeste. Gasta aqu\xED los puntos que ganas al subir de nivel."
+    en: To the northwest. Spend the points you earn by leveling up here.
+  - key: tutorial.hub.shrine.keys
+    es: 
+    en: 
+  - key: quest.board
+    es: Encargos del anciano
+    en: Elder's tasks
+  - key: quest.accept
+    es: Aceptar encargo
+    en: Accept task
+  - key: quest.turn_in
+    es: Entregar
+    en: Hand in
+  - key: quest.none
+    es: No hay encargos por ahora
+    en: No tasks for now
+  - key: quest.any
+    es: cualquiera
+    en: any
+  - key: quest.rewards
+    es: 'Recompensa: {0} EXP, {1} monedas'
+    en: 'Reward: {0} XP, {1} coins'
+  - key: quest.return_elder
+    es: Vuelve con el anciano para entregar
+    en: Return to the Elder to hand in
+  - key: quest.main_mark
+    es: "\u2605 "
+    en: "\u2605 "
+  - key: quest.status.0
+    es: 
+    en: 
+  - key: quest.status.1
+    es: '[!] '
+    en: '[!] '
+  - key: quest.status.2
+    es: "[\u2026] "
+    en: "[\u2026] "
+  - key: quest.status.3
+    es: '[?] '
+    en: '[?] '
+  - key: quest.status.4
+    es: "[\u2713] "
+    en: "[\u2713] "
+  - key: quest.objective.0
+    es: Desciende hasta {2} m ({1}/{2})
+    en: Descend to {2} m ({1}/{2})
+  - key: quest.objective.1
+    es: 'Extrae {0}: {1}/{2}'
+    en: 'Extract {0}: {1}/{2}'
+  - key: quest.objective.2
+    es: 'Vende reliquias ({0}): {1}/{2}'
+    en: 'Sell relics ({0}): {1}/{2}'
+  - key: quest.objective.3
+    es: 'Consigue {0}: {1}/{2}'
+    en: 'Gather {0}: {1}/{2}'
+  - key: quest.objective.4
+    es: 'Abate {0}: {1}/{2}'
+    en: 'Defeat {0}: {1}/{2}'
+  - key: quest.objective.5
+    es: Funda el campamento {0}
+    en: Found camp {0}
+  - key: quest.objective.6
+    es: 'Gana monedas vendiendo: {1}/{2}'
+    en: 'Earn coins by selling: {1}/{2}'
+  - key: quest.objective.7
+    es: Fabrica {0}
+    en: Craft {0}
+  - key: quest.objective.8
+    es: 'Entrega {0}: {1}/{2}'
+    en: 'Deliver {0}: {1}/{2}'
+  - key: quest.objective.9
+    es: Vuelve al pueblo de Frostpine
+    en: Return to Frostpine village
+  - key: quest.accepted
+    es: Encargo aceptado
+    en: Task accepted
+  - key: quest.ready
+    es: 'Encargo cumplido: vuelve con el anciano'
+    en: 'Task done: return to the Elder'
+  - key: quest.completed
+    es: Encargo entregado
+    en: Task handed in
+  - key: quest.new_available
+    es: El anciano tiene un nuevo encargo
+    en: The Elder has a new task
+  - key: progress.level_up
+    es: "\xA1Subes de nivel! Nuevos Puntos de Resonancia"
+    en: Level up! New Resonance Points
+  - key: progress.level
+    es: "Nivel {0} \xB7 {1}/{2} EXP"
+    en: "Level {0} \xB7 {1}/{2} XP"
+  - key: progress.level_short
+    es: Nv. {0}
+    en: Lv. {0}
+  - key: quest.q_return_home
+    es: El camino a casa
+    en: The way home
+  - key: quest.q_return_home.desc
+    es: Has bajado lo justo para asustarte. Sube de vuelta al pueblo; el anciano
+      quiere conocer al nuevo explorador.
+    en: You went down just far enough to get scared. Climb back up to the village;
+      the Elder wants to meet the new explorer.
+  - key: quest.q_first_relic
+    es: La primera reliquia
+    en: The first relic
+  - key: quest.q_first_relic.desc
+    es: Todo explorador recuerda su primera reliquia. En la Garganta de Escarcha
+      hay restos de quienes bajaron antes. Trae una.
+    en: Every explorer remembers their first relic. The Frost Gorge holds remains
+      of those who went before. Bring one back.
+  - key: quest.q_first_sale
+    es: El valor de lo hondo
+    en: The worth of depth
+  - key: quest.q_first_sale.desc
+    es: "Lleva tu reliquia al mercader. Aprender\xE1s que el abismo paga mejor cuanto
+      m\xE1s profundo bajas."
+    en: Take your relic to the merchant. You will learn the abyss pays better the
+      deeper you go.
+  - key: quest.q_firewood
+    es: "Le\xF1a para el invierno"
+    en: Wood for winter
+  - key: quest.q_firewood.desc
+    es: "Las fogatas del pueblo no se apagan nunca. Tr\xE1eme diez troncos de pino."
+    en: The village fires never go out. Bring me ten pine logs.
+  - key: quest.q_wolf_pelts
+    es: Pieles de lobo
+    en: Wolf pelts
+  - key: quest.q_wolf_pelts.desc
+    es: La sastra necesita pieles de lobo de escarcha para la ropa de abrigo. Consigue
+      seis.
+    en: The tailor needs frost wolf pelts for warm clothing. Get six.
+  - key: quest.q_frostpine_coat
+    es: Abrigo de Frostpine
+    en: Frostpine coat
+  - key: quest.q_frostpine_coat.desc
+    es: "Con esa ropa de ciudad no pasar\xE1s de la garganta. Pide a la sastra un
+      abrigo de Frostpine."
+    en: With those city clothes you won't get past the gorge. Have the tailor make
+      you a Frostpine coat.
+  - key: quest.q_wolf_cull
+    es: La manada
+    en: The pack
+  - key: quest.q_wolf_cull.desc
+    es: "Una manada ronda la ruta de los pioneros. Abate tres lobos antes de que
+      alguien m\xE1s caiga."
+    en: A pack prowls the pioneers' route. Bring down three wolves before someone
+      else falls.
+  - key: quest.q_harrier_skies
+    es: Cielos de ventisca
+    en: Blizzard skies
+  - key: quest.q_harrier_skies.desc
+    es: Los halcones de ventisca se lanzan en picado sobre quien cuelga de la pared.
+      Derriba dos.
+    en: Blizzard harriers dive on anyone hanging from the wall. Bring down two.
+  - key: quest.q_ram_path
+    es: El paso del carnero
+    en: The ram's pass
+  - key: quest.q_ram_path.desc
+    es: Un carnero de risco ha tomado el paso de las cornisas. Despeja el camino.
+    en: A crag ram has claimed the ledge pass. Clear the way.
+  - key: quest.q_quartz_lamps
+    es: "Cuarzo para las l\xE1mparas"
+    en: Quartz for the lamps
+  - key: quest.q_quartz_lamps.desc
+    es: "El cuarzo de escarcha da luz a nuestras l\xE1mparas. Extrae doce piezas."
+    en: Frost quartz lights our lamps. Mine twelve pieces.
+  - key: quest.q_gorge_relics
+    es: Ecos de la garganta
+    en: Echoes of the gorge
+  - key: quest.q_gorge_relics.desc
+    es: "Ya sabes moverte. Ahora demu\xE9stralo: trae tres reliquias de la Garganta
+      de Escarcha."
+    en: 'You know how to move now. Prove it: bring three relics from the Frost Gorge.'
+  - key: quest.q_bronze_echo
+    es: Bronce antiguo
+    en: Ancient bronze
+  - key: quest.q_bronze_echo.desc
+    es: "Entre las ra\xEDces nevadas hay piezas de bronce m\xE1s viejas que el pueblo.
+      Encuentra una."
+    en: Among the snowy roots lie bronze pieces older than the village. Find one.
+  - key: quest.q_village_fund
+    es: Fondo del pueblo
+    en: Village fund
+  - key: quest.q_village_fund.desc
+    es: Cada explorador aporta al pueblo. Gana quinientas monedas vendiendo lo que
+      encuentres.
+    en: Every explorer gives back. Earn five hundred coins selling what you find.
+  - key: quest.q_gorge_floor
+    es: El fondo de la garganta
+    en: The gorge floor
+  - key: quest.q_gorge_floor.desc
+    es: Pocos novatos llegan al fondo de la garganta. Baja hasta los 280 metros y
+      vuelve para contarlo.
+    en: Few rookies reach the gorge floor. Descend to 280 meters and come back to
+      tell it.
+  - key: quest.q_into_canopy
+    es: Bajo el dosel
+    en: Beneath the canopy
+  - key: quest.q_into_canopy.desc
+    es: Bajo la garganta, la Fauces se vuelven selva y llueve sin parar. Funda el
+      campamento de la segunda capa.
+    en: Below the gorge, the Maw turns into jungle and it never stops raining. Found
+      the second layer's camp.
+  - key: quest.q_resin_harvest
+    es: Resina
+    en: Resin
+  - key: quest.q_resin_harvest.desc
+    es: La resina de la jungla impermeabiliza la ropa. Recoge diez porciones.
+    en: Jungle resin waterproofs clothing. Gather ten portions.
+  - key: quest.q_resin_cloak
+    es: Capa de resina
+    en: Resin cloak
+  - key: quest.q_resin_cloak.desc
+    es: Empapado, tu abrigo no sirve. Haz que la sastra te confeccione un torso de
+      resina.
+    en: Soaked, your coat is useless. Have the tailor sew you a resin torso.
+  - key: quest.q_canopy_relics
+    es: Reliquias del deshielo
+    en: Thaw relics
+  - key: quest.q_canopy_relics.desc
+    es: "La lluvia descubre reliquias entre las ra\xEDces. Trae dos de la segunda
+      capa."
+    en: The rain uncovers relics among the roots. Bring two from the second layer.
+  - key: quest.q_healer_herbs
+    es: Hierbas para la curandera
+    en: Herbs for the healer
+  - key: quest.q_healer_herbs.desc
+    es: "La curandera prepara ant\xEDdotos con las hierbas de la jungla. Entr\xE9game
+      quince."
+    en: The healer brews antidotes from jungle herbs. Hand me fifteen.
+  - key: quest.q_insect_nest
+    es: El nido
+    en: The nest
+  - key: quest.q_insect_nest.desc
+    es: Insectos gigantes han anidado cerca del campamento. Abate tres.
+    en: Giant insects have nested near the camp. Bring down three.
+  - key: quest.q_weeping_toads
+    es: Sapos llorones
+    en: Weeping toads
+  - key: quest.q_weeping_toads.desc
+    es: "Sus l\xE1grimas son veneno. Abate tres sapos llorones y trae ant\xEDdotos
+      de sobra."
+    en: Their tears are poison. Bring down three weeping toads and carry spare antidotes.
+  - key: quest.q_moss_moths
+    es: Polillas de musgo
+    en: Moss moths
+  - key: quest.q_moss_moths.desc
+    es: Las polillas de musgo revolotean sobre los exploradores dormidos. Derriba
+      dos.
+    en: Moss moths flutter over sleeping explorers. Bring down two.
+  - key: quest.q_stalker_hunt
+    es: El acechador
+    en: The stalker
+  - key: quest.q_stalker_hunt.desc
+    es: "Algo caza desde los \xE1rboles. Abate dos acechadores arb\xF3reos."
+    en: Something hunts from the trees. Bring down two tree stalkers.
+  - key: quest.q_canopy_trade
+    es: Comercio del deshielo
+    en: Thaw trade
+  - key: quest.q_canopy_trade.desc
+    es: Vende cuatro reliquias de la segunda capa. El pueblo necesita lo que traes.
+    en: Sell four relics from the second layer. The village needs what you bring.
+  - key: quest.q_canopy_floor
+    es: Bajo la lluvia
+    en: Beneath the rain
+  - key: quest.q_canopy_floor.desc
+    es: Baja hasta los 680 metros, donde la jungla termina y empieza el calor. Luego
+      vuelve.
+    en: Descend to 680 meters, where the jungle ends and the heat begins. Then come
+      back.
+  - key: fauna.blizzard_harrier
+    es: "Halc\xF3n de ventisca"
+    en: Blizzard harrier
+  - key: fauna.crag_ram
+    es: Carnero de risco
+    en: Crag ram
+  - key: fauna.weeping_toad
+    es: "Sapo llor\xF3n"
+    en: Weeping toad
+  - key: fauna.moss_moth
+    es: Polilla de musgo
+    en: Moss moth

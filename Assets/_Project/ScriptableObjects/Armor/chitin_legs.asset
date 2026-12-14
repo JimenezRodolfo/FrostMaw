@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6b769528320cda4c9dc902b5468e2bf, type: 3}
+  m_Name: chitin_legs
+  m_EditorClassIdentifier: 
+  itemId: chitin_legs
+  nameKey: item.chitin_legs
+  descriptionKey: description.chitin_legs
+  icon: {fileID: 21300000, guid: 4c449c17d00d00a49a2274e0725794ca, type: 3}
+  weight: 2
+  maxStack: 20
+  maxDurability: 180
+  intactMesh: {fileID: 982797652189153533, guid: 70dc1e726751b6046954a752588f6a6a, type: 3}
+  wornMesh: {fileID: 772344567682167980, guid: bbf8f2fa83e4b064e80ec0314b58c858, type: 3}
+  slot: 2
+  tier: 3
+  set: {fileID: 11400000, guid: 20f2887e6b990d14b927b6691f352938, type: 2}
+  warmth: 7.5
+  waterproof: 0
+  heatResist: 20
+  defense: 5
+  bleedResist: 0.02
+  grip: 0
+  vibrationDampening: 0
+  carryBonus: 0
+  sandProtection: 0
+  crystalWearReduction: 0

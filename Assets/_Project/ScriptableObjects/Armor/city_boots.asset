@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6b769528320cda4c9dc902b5468e2bf, type: 3}
+  m_Name: city_boots
+  m_EditorClassIdentifier: 
+  itemId: city_boots
+  nameKey: item.city_boots
+  descriptionKey: description.city_boots
+  icon: {fileID: 21300000, guid: ee8096586d008524780a591069af3554, type: 3}
+  weight: 0.8
+  maxStack: 20
+  maxDurability: 75
+  intactMesh: {fileID: 7279444815835047447, guid: 11f3f1874f8d6c54eb83a2230fe13d51, type: 3}
+  wornMesh: {fileID: 9013174747642114278, guid: d16cfd3d51bd10748bb76596f32485ca, type: 3}
+  slot: 3
+  tier: 0
+  set: {fileID: 0}
+  warmth: 8
+  waterproof: 0
+  heatResist: 0
+  defense: 1
+  bleedResist: 0
+  grip: 0
+  vibrationDampening: 0.1
+  carryBonus: 0
+  sandProtection: 0
+  crystalWearReduction: 0
