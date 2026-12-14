@@ -50,13 +50,14 @@ namespace Abyss.Systems
             destination.Prepare(); if (!destination.AddPrepared(source, amount)) return false;
             source.SetAmount(source.Amount - amount); if (source == selectedTool && source.IsEmpty) selectedTool = null; destination.Commit(); Publish(); return true;
         }
-        /// <summary>Discards a whole stack into a one-slot bin that keeps only the latest discard (so it can be taken back
-        /// while the backpack stays open); whatever the bin held before is gone for good.</summary>
+        /// <summary>Discards one unit of a stack (never the whole pile at once) into a one-slot bin that can be taken back while
+        /// the backpack stays open. Units of the same item pile up in the bin; a different item replaces it for good.</summary>
         public bool TryDiscard(int index, ItemStorage bin)
         {
             ItemInstance item = GetSlot(index);
             if (bin == null || item == null || item.IsEmpty) return false;
-            bin.Clear(); return TryDeposit(bin, index, item.Amount);
+            if (TryDeposit(bin, index, 1)) return true;
+            bin.Clear(); return TryDeposit(bin, index, 1);
         }
         /// <summary>Destroys what the discard bin still holds (the backpack closed).</summary>
         public void ForgetDiscarded(ItemStorage bin) => bin?.Clear();

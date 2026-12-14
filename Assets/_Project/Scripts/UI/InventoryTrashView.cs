@@ -6,8 +6,8 @@ using UnityEngine.UI;
 
 namespace Abyss.UI
 {
-    /// <summary>Trash can of the backpack: drop a dragged stack on it to discard it; click it to take the latest discard back
-    /// while the backpack is still open.</summary>
+    /// <summary>Trash can of the backpack: each drop of a dragged stack discards one unit; click it to take the discarded units
+    /// back while the backpack is still open.</summary>
     public sealed class InventoryTrashView : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPointerExitHandler
     {
         [Header("Generated bindings")]

@@ -126,9 +126,10 @@ namespace Abyss.Tests
             Assert.That((next - camp.Position).magnitude, Is.GreaterThan(4.5f), "and does not fall back to the camp");
         }
 
-        /// <summary>Dropping a dragged stack on the trash can discards it; a click takes it back; closing the backpack makes it final.</summary>
+        /// <summary>Each drop on the trash can discards one unit, never the whole stack; a click takes the discarded units back;
+        /// closing the backpack makes the discard final.</summary>
         [UnityTest]
-        public IEnumerator TrashDiscardsRecoversAndForgets()
+        public IEnumerator TrashDiscardsOneAtATimeRecoversAndForgets()
         {
             UIManager manager = Object.FindAnyObjectByType<UIManager>(FindObjectsInactive.Include);
             InventoryUI screen = Object.FindAnyObjectByType<InventoryUI>(FindObjectsInactive.Include);
@@ -138,23 +139,51 @@ namespace Abyss.Tests
             ItemDataSO quartz = inventory.ResolveItem("quartz");
             inventory.TryRemove(quartz, inventory.Count(quartz));
             Assert.That(inventory.TryAdd(quartz, 5), Is.True);
-            int slot = -1; for (int i = 0; i < inventory.SlotCount; i++) if (!inventory.GetSlot(i).IsEmpty && inventory.GetSlot(i).Data == quartz) slot = i;
             manager.Push(screen); yield return null;
             Assert.That(screen.IsOpen, Is.True);
 
-            screen.BeginDrag(slot); screen.DropToTrash(); yield return null;
-            Assert.That(inventory.Count(quartz), Is.EqualTo(0), "discarded");
-            Assert.That(screen.LastDiscarded.Amount, Is.EqualTo(5));
+            screen.BeginDrag(Slot(quartz)); screen.DropToTrash(); yield return null;
+            Assert.That(inventory.Count(quartz), Is.EqualTo(4), "one unit per drop");
+            screen.BeginDrag(Slot(quartz)); screen.DropToTrash(); yield return null;
+            Assert.That(inventory.Count(quartz), Is.EqualTo(3));
+            Assert.That(screen.LastDiscarded.Amount, Is.EqualTo(2), "the discarded units pile up in the can");
             screen.RecoverDiscarded(); yield return null;
             Assert.That(inventory.Count(quartz), Is.EqualTo(5), "taken back");
             Assert.That(screen.LastDiscarded.IsEmpty, Is.True);
 
-            for (int i = 0; i < inventory.SlotCount; i++) if (!inventory.GetSlot(i).IsEmpty && inventory.GetSlot(i).Data == quartz) slot = i;
-            screen.BeginDrag(slot); screen.DropToTrash(); yield return null;
+            screen.BeginDrag(Slot(quartz)); screen.DropToTrash(); yield return null;
             manager.Pop(); yield return null;
             Assert.That(screen.IsOpen, Is.False);
             Assert.That(screen.LastDiscarded.IsEmpty, Is.True, "closing the backpack empties the can");
-            Assert.That(inventory.Count(quartz), Is.EqualTo(0), "the discard is final");
+            Assert.That(inventory.Count(quartz), Is.EqualTo(4), "the discard is final");
+        }
+
+        private int Slot(ItemDataSO item)
+        { for (int i = 0; i < inventory.SlotCount; i++) if (!inventory.GetSlot(i).IsEmpty && inventory.GetSlot(i).Data == item) return i; return -1; }
+
+        /// <summary>Each sale at the merchant sells one unit of the stack at the one-unit price.</summary>
+        [UnityTest]
+        public IEnumerator MerchantSellsOneUnitPerClick()
+        {
+            HubEconomyTrader merchant = null;
+            foreach (HubEconomyTrader t in Object.FindObjectsByType<HubEconomyTrader>(FindObjectsSortMode.None)) if (t.Definition.Kind == TraderKind.Merchant) { merchant = t; break; }
+            Assert.That(merchant, Is.Not.Null);
+            expedition.RelocatePlayer(merchant.transform.position + Vector3.back * (balance.InteractionRadius * 0.85f) + Vector3.up * 0.1f);
+            yield return Settle(); for (int i = 0; i < 10; i++) yield return null;
+            Assert.That(merchant.CanTrade, Is.True, "at the merchant");
+            ItemDataSO quartz = inventory.ResolveItem("quartz"), relic = inventory.ResolveItem("bronze_relic");
+            inventory.TryRemove(quartz, inventory.Count(quartz)); inventory.TryRemove(relic, inventory.Count(relic));
+            Assert.That(inventory.TryAdd(quartz, 3), Is.True); Assert.That(inventory.TryAdd(relic, 2, 500f), Is.True);
+            int coins = merchant.Economy.Coins, price = merchant.QuoteSale(Slot(quartz));
+            Assert.That(price, Is.GreaterThan(0));
+            Assert.That(merchant.Sell(Slot(quartz)), Is.True);
+            Assert.That(inventory.Count(quartz), Is.EqualTo(2), "one quartz per sale");
+            Assert.That(merchant.Economy.Coins, Is.EqualTo(coins + price));
+            coins = merchant.Economy.Coins; price = merchant.QuoteSale(Slot(relic));
+            Assert.That(merchant.Sell(Slot(relic)), Is.True);
+            Assert.That(inventory.Count(relic), Is.EqualTo(1), "one relic per sale");
+            Assert.That(merchant.Economy.Coins, Is.EqualTo(coins + price));
+            Assert.That(merchant.Sell(Slot(relic)), Is.True); Assert.That(inventory.Count(relic), Is.Zero);
         }
     }
 }

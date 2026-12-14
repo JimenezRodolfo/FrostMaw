@@ -40,11 +40,13 @@ namespace Abyss.Systems
         /// <summary>Reports whether a relic definition has been sold.</summary>
         public bool HasSold(string id) => sold.Contains(id);
         /// <summary>Returns the rounded full-stack value at its original extraction depth, or zero when invalid.</summary>
-        public int QuoteSale(int index)
+        public int QuoteSale(int index) { ItemInstance item = inventory.GetSlot(index); return item == null || item.IsEmpty ? 0 : QuoteSale(index, item.Amount); }
+        /// <summary>Quotes <paramref name="units"/> relics of one stack at their original extraction depth.</summary>
+        public int QuoteSale(int index, int units)
         {
             ItemInstance item = inventory.GetSlot(index);
-            if (item == null || item.IsEmpty || !(item.Data is RelicItemSO relic) || !float.IsFinite(item.ExtractionDepth)) return 0;
-            double value = Math.Floor((double)relic.GetValue(item.ExtractionDepth) * item.Amount);
+            if (item == null || item.IsEmpty || units <= 0 || units > item.Amount || !(item.Data is RelicItemSO relic) || !float.IsFinite(item.ExtractionDepth)) return 0;
+            double value = Math.Floor((double)relic.GetValue(item.ExtractionDepth) * units);
             return double.IsFinite(value) && value >= 1d && value <= int.MaxValue ? (int)value : 0;
         }
         internal bool Buy(TraderOffer offer)
@@ -54,26 +56,30 @@ namespace Abyss.Systems
             if (!inventory.TryAdd(offer.item, offer.amount)) { Coins += offer.price; return false; }
             Publish(); return true;
         }
-        internal bool Sell(int index)
+        internal bool Sell(int index) { ItemInstance item = inventory.GetSlot(index); return item != null && !item.IsEmpty && Sell(index, item.Amount); }
+        internal bool Sell(int index, int units)
         {
-            ItemInstance item = inventory.GetSlot(index); int value = QuoteSale(index);
+            ItemInstance item = inventory.GetSlot(index); int value = QuoteSale(index, units);
             if (value <= 0 || (long)Coins + value > int.MaxValue) return false;
-            string id = item.Data.ItemId; int amount = item.Amount;
+            string id = item.Data.ItemId; int amount = units;
             Coins += value; sold.Add(id);
             inventory.RemoveTradeStack(index, amount); Publish(); events?.RaiseRelicSold(id, amount, value); return true;
         }
         /// <summary>Quotes a whole non-relic resource stack at <paramref name="unitPrice"/> coins per unit; tools, weapons and armor are not bought.</summary>
-        public int QuoteResourceSale(int index, int unitPrice)
+        public int QuoteResourceSale(int index, int unitPrice) { ItemInstance item = inventory.GetSlot(index); return item == null || item.IsEmpty ? 0 : QuoteResourceSale(index, unitPrice, item.Amount); }
+        /// <summary>Quotes <paramref name="units"/> of a non-relic resource stack at <paramref name="unitPrice"/> coins each.</summary>
+        public int QuoteResourceSale(int index, int unitPrice, int units)
         {
             ItemInstance item = inventory.GetSlot(index);
-            if (item == null || item.IsEmpty || item.Data is RelicItemSO || item.Data.MaxDurability > 0f || unitPrice <= 0) return 0;
-            long value = (long)unitPrice * item.Amount; return value <= int.MaxValue ? (int)value : 0;
+            if (item == null || item.IsEmpty || units <= 0 || units > item.Amount || item.Data is RelicItemSO || item.Data.MaxDurability > 0f || unitPrice <= 0) return 0;
+            long value = (long)unitPrice * units; return value <= int.MaxValue ? (int)value : 0;
         }
-        internal bool SellResource(int index, int unitPrice)
+        internal bool SellResource(int index, int unitPrice) { ItemInstance item = inventory.GetSlot(index); return item != null && !item.IsEmpty && SellResource(index, unitPrice, item.Amount); }
+        internal bool SellResource(int index, int unitPrice, int units)
         {
-            ItemInstance item = inventory.GetSlot(index); int value = QuoteResourceSale(index, unitPrice);
+            ItemInstance item = inventory.GetSlot(index); int value = QuoteResourceSale(index, unitPrice, units);
             if (value <= 0 || (long)Coins + value > int.MaxValue) return false;
-            string id = item.Data.ItemId; int amount = item.Amount;
+            string id = item.Data.ItemId; int amount = units;
             Coins += value; inventory.RemoveTradeStack(index, amount); Publish(); events?.RaiseResourceSold(id, amount, value); return true;
         }
         /// <summary>Adds level-up or quest Resonance points.</summary>

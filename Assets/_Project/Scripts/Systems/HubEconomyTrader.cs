@@ -29,17 +29,17 @@ namespace Abyss.Systems
         /// <summary>Requests UI only when the player can reach the NPC.</summary>
         public bool Open()
         { if (!CanTrade) return false; GameBootstrap.Instance.Events.RaiseTraderOpened(definition.TraderId); return true; }
-        /// <summary>Returns the whole-stack price: relics at their extraction depth, resources at a fraction of the trader's price.</summary>
+        /// <summary>Price of one unit of the stack (each sale sells one): relics at their extraction depth, resources at a fraction of the trader's price.</summary>
         public int QuoteSale(int index)
         {
             if (definition.Kind != TraderKind.Merchant) return 0;
-            int relic = economy.QuoteSale(index); return relic > 0 ? relic : economy.QuoteResourceSale(index, ResourceUnitPrice(index));
+            int relic = economy.QuoteSale(index, 1); return relic > 0 ? relic : economy.QuoteResourceSale(index, ResourceUnitPrice(index), 1);
         }
-        /// <summary>Sells one complete relic or resource stack.</summary>
+        /// <summary>Sells one unit of a relic or resource stack, so a click never sells a whole pile by accident.</summary>
         public bool Sell(int index)
         {
             if (!CanTrade || definition.Kind != TraderKind.Merchant) return false;
-            committing = true; try { return economy.QuoteSale(index) > 0 ? economy.Sell(index) : economy.SellResource(index, ResourceUnitPrice(index)); } finally { committing = false; }
+            committing = true; try { return economy.QuoteSale(index, 1) > 0 ? economy.Sell(index, 1) : economy.SellResource(index, ResourceUnitPrice(index), 1); } finally { committing = false; }
         }
         private int ResourceUnitPrice(int index)
         {

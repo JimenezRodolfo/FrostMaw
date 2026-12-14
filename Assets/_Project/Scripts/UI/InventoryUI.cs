@@ -96,7 +96,7 @@ namespace Abyss.UI
         public void EndDrag() { dragged = -1; if (dragGroup != null) dragGroup.alpha = 0f; }
         /// <summary>Moves a dragged stack into a target cell.</summary>
         public void DropTo(int index) { if (IsOpen && IsDragging) inventory.Move(dragged, index); EndDrag(); }
-        /// <summary>Discards the dragged stack into the trash.</summary>
+        /// <summary>Discards one unit of the dragged stack into the trash.</summary>
         public void DropToTrash()
         {
             if (IsOpen && IsDragging && inventory.TryDiscard(dragged, discarded))

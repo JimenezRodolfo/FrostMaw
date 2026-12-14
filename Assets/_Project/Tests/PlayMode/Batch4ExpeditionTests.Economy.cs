@@ -56,13 +56,15 @@ namespace Abyss.Tests
             EconomyComponent wallet = trader.Economy; int starting = wallet.Coins;
             ItemDataSO relic = inventory.ResolveItem("bronze_relic");
             Assert.That(inventory.TryAdd(relic, 6, 500f), Is.True); int index = inventory.Find(relic);
-            int price = trader.QuoteSale(index); Assert.That(price, Is.EqualTo(300));
+            int price = trader.QuoteSale(index); Assert.That(price, Is.EqualTo(50)); // one relic per sale (playtest 5)
             Assert.That(trader.Sell(inventory.SelectedToolIndex), Is.False);
             int observed = -1; Action observer = () => observed = wallet.Coins;
             GameBootstrap.Instance.Events.InventoryChanged += observer;
             Assert.That(trader.Sell(index), Is.True); GameBootstrap.Instance.Events.InventoryChanged -= observer;
             Assert.That(observed, Is.EqualTo(starting + price)); Assert.That(wallet.HasSold(relic.ItemId), Is.True);
             Assert.That(wallet.HasExtracted(relic.ItemId), Is.False); Assert.That(wallet.ResonancePoints, Is.EqualTo(1));
+            for (int i = 0; i < 5; i++) Assert.That(trader.Sell(index), Is.True);
+            Assert.That(inventory.Count(relic), Is.Zero); price *= 6;
             Assert.That(trader.Sell(index), Is.False); Assert.That(wallet.Coins, Is.EqualTo(starting + price));
             TraderOffer offer = trader.Definition.GetOffer(0); int water = inventory.Count(offer.item);
             Assert.That(trader.Buy(0), Is.True); Assert.That(wallet.Coins, Is.EqualTo(starting + price - offer.price)); Assert.That(inventory.Count(offer.item), Is.EqualTo(water + offer.amount));

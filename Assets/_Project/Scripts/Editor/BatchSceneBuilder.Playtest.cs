@@ -33,7 +33,7 @@ namespace Abyss.EditorTools
             BuildInventoryTrash(menus);
         }
 
-        // drag a stack onto the can to throw it away; a click takes the latest discard back while the backpack is open
+        // each drop on the can throws one unit away; a click takes the discarded units back while the backpack is open
         private static void BuildInventoryTrash(Transform menus)
         {
             InventoryUI screen = menus.GetComponentInChildren<InventoryUI>(true); if (screen == null) return;
@@ -211,7 +211,8 @@ namespace Abyss.EditorTools
             LocalizationTableSO table = AssetDatabase.LoadAssetAtPath<LocalizationTableSO>(UIBuilder.StringsPath);
             SerializedObject s = new SerializedObject(table); SerializedProperty e = s.FindProperty("entries");
             SetEntry(e, "quest.log", "Misiones", "Quests");
-            SetEntry(e, "inventory.trash", "Arrastra aquí para desechar", "Drag here to discard");
+            SetEntry(e, "inventory.trash", "Arrastra aquí para desechar (uno a la vez)", "Drag here to discard (one at a time)");
+            SetEntry(e, "shop.sell_row", "{0} ×{1}\nVender 1: {2}", "{0} ×{1}\nSell 1: {2}");
             SetEntry(e, "inventory.trash_undo", "Desechado: {0} x{1}  ·  clic para recuperar", "Discarded: {0} x{1}  ·  click to take back");
             SetEntry(e, "inventory.discarded", "Objeto desechado", "Item discarded");
             SetEntry(e, "quest.track", "Seguir esta misión", "Follow this quest");
