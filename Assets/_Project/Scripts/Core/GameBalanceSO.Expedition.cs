@@ -12,6 +12,8 @@ namespace Abyss.Core
         [Header("Persistence bounds")]
         [SerializeField, Tooltip("Maximum UTF-8 save file size in bytes."), Min(1024)] private int maximumSaveBytes = 2097152;
         [SerializeField, Tooltip("Maximum accepted crafted durability cap relative to item data."), Min(1f)] private float maximumSavedDurabilityMultiplier = 100f;
+        [SerializeField, Tooltip("Largest |x| or |z| (m) a saved position may have; the whole crater (village, terraces, deep bowls) fits inside."), Min(50f)] private float saveHorizontalLimit = 4000f;
+        [SerializeField, Tooltip("Highest altitude (m) a saved position may have (village hills and rim)."), Min(25f)] private float saveAltitudeLimit = 300f;
         /// <summary>Number of stash slots per camp.</summary>
         public int CampStashSlots => campStashSlots;
         /// <summary>Provisional automatic respawn delay.</summary>
@@ -26,5 +28,9 @@ namespace Abyss.Core
         public int MaximumSaveBytes => maximumSaveBytes;
         /// <summary>Maximum accepted instance durability multiplier.</summary>
         public float MaximumSavedDurabilityMultiplier => maximumSavedDurabilityMultiplier;
+        /// <summary>Largest horizontal coordinate accepted in a save.</summary>
+        public float SaveHorizontalLimit => saveHorizontalLimit;
+        /// <summary>Highest altitude accepted in a save.</summary>
+        public float SaveAltitudeLimit => saveAltitudeLimit;
     }
 }

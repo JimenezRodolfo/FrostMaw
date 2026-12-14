@@ -21,6 +21,18 @@ namespace Abyss.Systems
             for (int i = 0; i < records.Length; i++) if (!records[i].Decode(this, scratch[i])) return false;
             return selectedIndex < 0 || (!scratch[selectedIndex].IsEmpty && scratch[selectedIndex].Data is ToolItemSO);
         }
+        /// <summary>Describes the first saved backpack slot that fails validation (diagnostics only).</summary>
+        public string DescribeInvalid(ItemRecord[] records, int selectedIndex)
+        {
+            if (records == null || records.Length != SlotCount) return "slot count";
+            for (int i = 0; i < records.Length; i++)
+            {
+                if (records[i].Decode(this, scratch[i])) continue;
+                ItemDataSO data = ResolveItem(records[i].itemId);
+                return "slot " + i + " '" + records[i].itemId + "' x" + records[i].amount + (data == null ? " not in the catalog" : " (stack " + data.MaxStack + ", durability " + records[i].currentDurability + "/" + records[i].maximumDurability + " of " + data.MaxDurability + ")");
+            }
+            return "selected tool " + selectedIndex;
+        }
         /// <summary>Restores a fully validated backpack; combined player restoration may defer publication.</summary>
         public bool TryRestoreState(ItemRecord[] records, int selectedIndex, bool publish = true)
         {
@@ -38,6 +50,16 @@ namespace Abyss.Systems
             destination.Prepare(); if (!destination.AddPrepared(source, amount)) return false;
             source.SetAmount(source.Amount - amount); if (source == selectedTool && source.IsEmpty) selectedTool = null; destination.Commit(); Publish(); return true;
         }
+        /// <summary>Discards a whole stack into a one-slot bin that keeps only the latest discard (so it can be taken back
+        /// while the backpack stays open); whatever the bin held before is gone for good.</summary>
+        public bool TryDiscard(int index, ItemStorage bin)
+        {
+            ItemInstance item = GetSlot(index);
+            if (bin == null || item == null || item.IsEmpty) return false;
+            bin.Clear(); return TryDeposit(bin, index, item.Amount);
+        }
+        /// <summary>Destroys what the discard bin still holds (the backpack closed).</summary>
+        public void ForgetDiscarded(ItemStorage bin) => bin?.Clear();
         /// <summary>Withdraws exact instance units without partial transfer on a full backpack.</summary>
         public bool TryWithdraw(ItemStorage source, int index, int amount)
         {

@@ -14,7 +14,7 @@ namespace Abyss.EditorTools
     public static class BetaBuild
     {
         /// <summary>Version stamped into the player and the output folder name.</summary>
-        public const string Version = "0.1.5-beta";
+        public const string Version = "0.1.7-beta";
         /// <summary>Player product name (window title and save folder).</summary>
         public const string ProductName = "Echoes of the Frost Maw";
         private const string ExeName = "EchoesOfTheFrostMaw.exe";

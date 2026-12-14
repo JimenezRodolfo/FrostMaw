@@ -380,6 +380,9 @@ namespace Abyss.Player
             if (mode == TraversalMode.Rope) animator.SetFloat(RopeMoveHash, Mathf.Clamp01(Mathf.Abs(velocity.y) * (balance.ClimbSpeed > 0f ? 1f / balance.ClimbSpeed : 1f)));
 
             if (dead) return;
+            // standing-still clips (11 s idle fidget while a menu or dialogue is open, standing landing, item use) give way the moment the explorer walks
+            if (PlayingOneShot && mode == TraversalMode.Grounded && (oneShot == IdleFidget || oneShot == UseItem || oneShot == Land)
+                && planar.sqrMagnitude > balance.AnimationIdleSpeed * balance.AnimationIdleSpeed) { oneShot = 0; oneShotEnd = 0f; }
             if (PlayingOneShot) return;
             bool leavingOneShot = oneShot != 0;
             if (leavingOneShot) { oneShot = 0; baseState = 0; }

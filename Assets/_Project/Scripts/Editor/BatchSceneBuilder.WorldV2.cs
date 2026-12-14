@@ -988,9 +988,13 @@ namespace Abyss.EditorTools
             System.Random random = new System.Random(77);
             float R(float a, float b) => a + (float)random.NextDouble() * (b - a);
             float Theta() => Mathf.Deg2Rad * R(-180f, 180f);
+            bool campClear = false; // set for the later passes only, so the earlier layout stays exactly as it was
             bool Free(Vector3 p)
             {
                 if (MawPassage.NearMouth(p, 8f) || CaveNetwork.NearMouth(p, 6f)) return false;
+                if (campClear)
+                    foreach (FlatZone flat in AbyssCrater.Flats) // camps, gameplay pads and the guardian arena keep their ground
+                        if (Mathf.Abs(p.y - flat.Centre.y) < 12f && new Vector2(p.x - flat.Centre.x, p.z - flat.Centre.z).magnitude < flat.Radius + 7f) return false;
                 foreach (Vector4 l in landmarkFootprints) if (Mathf.Abs(p.y - l.y) < 12f && (new Vector2(p.x - l.x, p.z - l.z)).magnitude < l.w + 1f) return false;
                 foreach (Lake lake in AbyssCrater.Lakes) { Vector3 c = AbyssCrater.LakeCentre(lake); if (Mathf.Abs(p.y - c.y) < 6f && (new Vector2(p.x - c.x, p.z - c.z)).magnitude < lake.Radius * 1.2f) return false; }
                 return true;
@@ -1044,6 +1048,22 @@ namespace Abyss.EditorTools
             }
             // hardy frost herbs sheltered on the gorge benches: bandages and torches stay craftable in layer 1 (last, so the stream above keeps its layout)
             Spread("herb", "herb_plant", 1, 6, 3, 0.3f, 0.8f);
+            // playtest 4 (2026-12-14): more quartz, relics and herbs on every layer, away from camps and pads
+            campClear = true;
+            Spread("quartz", "ore_quartz", 0, 0, 3, 0.55f, 0.9f);
+            Spread("quartz", "ore_quartz", 1, 6, 3, 0.55f, 0.95f);      // gear, pitons and repairs all eat quartz
+            Spread("quartz", "ore_quartz", 7, 14, 2, 0.6f, 0.95f);
+            Spread("herb", "herb_plant", 0, 0, 4, 0.3f, 0.8f);
+            Spread("herb", "herb_plant", 1, 6, 3, 0.25f, 0.85f);
+            Spread("herb", "herb_plant", 7, 13, 2, 0.25f, 0.85f);
+            Spread("herb", "herb_plant", 15, 22, 1, 0.3f, 0.8f);
+            Spread("layer_1_relic", "relic_ice", 2, 5, 1, 0.85f, 0.97f); // frost relics on the way down, not only on the gorge floor
+            Spread("layer_1_relic", "relic_ice", 6, 6, 2, 0.85f, 0.97f);
+            Spread("relic", "relic_geode", 6, 13, 1, 0.85f, 0.97f);
+            Spread("layer_2_relic", "jade_idol", 8, 10, 1, 0.85f, 0.97f);
+            Spread("layer_3_relic", "relic_ash", 14, 14, 4, 0.16f, 0.9f);
+            Spread("layer_4_relic", "relic_prism", 15, 19, 1, 0.85f, 0.97f);
+            Spread("layer_5_relic", "relic_geode", 23, 23, 4, 0.16f, 0.88f);
         }
 
         // ------------------------------------------------------------------------------------------- atmosphere

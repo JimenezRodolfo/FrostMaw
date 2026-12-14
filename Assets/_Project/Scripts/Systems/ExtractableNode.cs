@@ -28,8 +28,9 @@ namespace Abyss.Systems
         public ResourceNodeSO Definition => definition;
         /// <inheritdoc/>
         public string ObjectiveId => definition != null && definition.Drop != null ? definition.Drop.ItemId : string.Empty;
-        /// <inheritdoc/>
-        public bool ObjectiveOpen => enabled && isActiveAndEnabled && Available;
+        /// <summary>Open for the objective compass while it has yield, even beyond the streaming window: deep relics far below
+        /// must still be found, or the compass fell back to the camp where an already mined relic stood.</summary>
+        public bool ObjectiveOpen => enabled && isActiveAndEnabled && charges > 0;
         /// <inheritdoc/>
         public Vector3 ObjectivePosition => transform.position;
         /// <summary>Wires resource data and visual.</summary>
@@ -61,13 +62,15 @@ namespace Abyss.Systems
         private void Update()
         {
             if (charges > 0 || respawnAt <= 0f || Time.time < respawnAt) return;
-            charges = definition.Charges; respawnAt = 0f; visual.enabled = worldVisible;
+            charges = definition.Charges; respawnAt = 0f; Present();
         }
         /// <summary>Restores full charges (recycled roaming corpses).</summary>
-        public void Refill() { if (definition == null) return; charges = definition.Charges; respawnAt = 0f; if (visual != null) visual.enabled = worldVisible; }
+        public void Refill() { if (definition == null || visual == null) return; charges = definition.Charges; respawnAt = 0f; Present(); }
         /// <summary>Gates distant world collision and visuals without resetting extraction charges.</summary>
         public void SetWorldVisible(bool visible)
-        { if (worldVisible == visible) return; worldVisible = visible; visual.enabled = visible && Available; shape.enabled = visible; }
+        { if (worldVisible == visible) return; worldVisible = visible; Present(); }
+        // a used-up node is gone: no model and no invisible block left where it stood
+        private void Present() { bool on = worldVisible && charges > 0; visual.enabled = on; if (shape != null) shape.enabled = on; }
         /// <summary>Returns distance squared to the cached node collider.</summary>
         public float DistanceSquared(Vector3 position) => (shape.ClosestPoint(position) - position).sqrMagnitude;
         /// <summary>Extracts one full yield, spending stamina and wear only on success.</summary>
@@ -105,14 +108,14 @@ namespace Abyss.Systems
             if (collected == 0) { if (Time.time >= nextUse) { nextUse = Time.time + 2f; Fail("inventory.full"); } return false; }
             GameBootstrap.Instance?.Events.RaiseItemGathered(definition.Drop.ItemId, collected);
             if (definition.Drop is RelicItemSO) GameBootstrap.Instance?.Events.RaiseRelicExtracted(definition.Drop.ItemId);
-            if (charges <= 0) { visual.enabled = false; if (definition.RespawnSeconds > 0f) respawnAt = Time.time + definition.RespawnSeconds; }
+            if (charges <= 0) { Present(); if (definition.RespawnSeconds > 0f) respawnAt = Time.time + definition.RespawnSeconds; }
             return true;
         }
         private void Deplete()
         {
-            visual.enabled = false;
+            Bounds broken = visual.bounds; Present();
             if (definition.RespawnSeconds > 0f) respawnAt = Time.time + definition.RespawnSeconds;
-            else GameBootstrap.Instance?.Events.RaiseResourceBroken(visual.bounds.center, definition.BreakKind); // finite: the rock or ore breaks apart
+            else GameBootstrap.Instance?.Events.RaiseResourceBroken(broken.center, definition.BreakKind); // finite: the rock or ore breaks apart
         }
         /// <summary>Notification key for a missing or too weak tool.</summary>
         public static string ToolFailure(ToolKind required, ItemInstance selected)

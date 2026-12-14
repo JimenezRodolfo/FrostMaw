@@ -28,6 +28,53 @@ namespace Abyss.EditorTools
             BuildQuestLog(generated, manager, menus);
             SortCreatureLoot(generated);
             BuildPropModels();
+            MoveCampsideNodes(generated, balance);
+            RefreshItemCatalog(generated);
+            BuildInventoryTrash(menus);
+        }
+
+        // drag a stack onto the can to throw it away; a click takes the latest discard back while the backpack is open
+        private static void BuildInventoryTrash(Transform menus)
+        {
+            InventoryUI screen = menus.GetComponentInChildren<InventoryUI>(true); if (screen == null) return;
+            Transform page = screen.transform.Find("BackpackEquipmentPage"), sort = page != null ? page.Find("Sort") : null; if (sort == null) return;
+            Transform old = page.Find("Trash"); if (old != null) Object.DestroyImmediate(old.gameObject);
+            GameObject trash = Object.Instantiate(sort.gameObject, page, false); trash.name = "Trash";
+            Place((RectTransform)trash.transform, 300f, -858f, 530f, 62f);
+            Button button = trash.GetComponent<Button>(); button.onClick.RemoveAllListeners();
+            foreach (UILocalizedLabel localized in trash.GetComponentsInChildren<UILocalizedLabel>(true)) Object.DestroyImmediate(localized); // the caption changes with the bin's content
+            TMP_Text caption = trash.GetComponentInChildren<TMP_Text>(true);
+            RectTransform text = caption.rectTransform; text.anchorMin = Vector2.zero; text.anchorMax = Vector2.one; text.offsetMin = new Vector2(66f, 4f); text.offsetMax = new Vector2(-10f, -4f);
+            caption.alignment = TextAlignmentOptions.MidlineLeft; caption.enableAutoSizing = true; caption.fontSizeMin = 14f; caption.fontSizeMax = 20f;
+            UIThemeSO theme = AssetDatabase.LoadAssetAtPath<UIThemeSO>(UIBuilder.ThemePath);
+            Image highlight = new GameObject("DropHighlight", typeof(RectTransform), typeof(Image)).GetComponent<Image>(); highlight.transform.SetParent(trash.transform, false);
+            RectTransform glow = highlight.rectTransform; glow.anchorMin = Vector2.zero; glow.anchorMax = Vector2.one; glow.offsetMin = glow.offsetMax = Vector2.zero;
+            Color accent = theme != null ? theme.Warning : new Color(1f, 0.4f, 0.3f); accent.a = 0.35f; highlight.color = accent; highlight.raycastTarget = false; highlight.enabled = false;
+            highlight.transform.SetAsFirstSibling();
+            Image icon = new GameObject("TrashIcon", typeof(RectTransform), typeof(Image)).GetComponent<Image>(); icon.transform.SetParent(trash.transform, false);
+            RectTransform pic = icon.rectTransform; pic.anchorMin = pic.anchorMax = pic.pivot = new Vector2(0f, 0.5f); pic.anchoredPosition = new Vector2(10f, 0f); pic.sizeDelta = new Vector2(48f, 48f);
+            Sprite can = AssetDatabase.LoadAssetAtPath<Sprite>(Constants.ProjectRoot + "/Sprites/Icons/icon_ui_trash.png");
+            icon.sprite = can; icon.preserveAspect = true; icon.raycastTarget = false;
+            InventoryTrashView view = trash.AddComponent<InventoryTrashView>(); view.Configure(screen, button, icon, caption, can, highlight);
+        }
+
+        // the world starts from the Batch 6 scene, whose backpack catalog predates the axes and feathers: a save holding
+        // any later item was refused ("not in the catalog"), so every item asset is listed again on the final pass
+        private static void RefreshItemCatalog(GameObject generated)
+        {
+            InventoryComponent inventory = generated.GetComponentInChildren<InventoryComponent>(true); if (inventory == null) return;
+            Dictionary<string, ItemDataSO> byId = new Dictionary<string, ItemDataSO>();
+            foreach (string guid in AssetDatabase.FindAssets("t:ItemDataSO", new[] { Constants.ProjectRoot + "/ScriptableObjects" }))
+            {
+                ItemDataSO item = AssetDatabase.LoadAssetAtPath<ItemDataSO>(AssetDatabase.GUIDToAssetPath(guid));
+                if (item != null && !string.IsNullOrEmpty(item.ItemId) && !byId.ContainsKey(item.ItemId)) byId.Add(item.ItemId, item);
+            }
+            List<string> ids = new List<string>(byId.Keys); ids.Sort(string.CompareOrdinal);
+            SerializedObject backpack = new SerializedObject(inventory); SerializedProperty items = backpack.FindProperty("catalog");
+            items.arraySize = ids.Count;
+            for (int i = 0; i < ids.Count; i++) items.GetArrayElementAtIndex(i).objectReferenceValue = byId[ids[i]];
+            backpack.ApplyModifiedPropertiesWithoutUndo();
+            Debug.Log("BATCH9_CATALOG items=" + ids.Count);
         }
 
         // ------------------------------------------------------------------------------------- explorer animator
@@ -164,6 +211,9 @@ namespace Abyss.EditorTools
             LocalizationTableSO table = AssetDatabase.LoadAssetAtPath<LocalizationTableSO>(UIBuilder.StringsPath);
             SerializedObject s = new SerializedObject(table); SerializedProperty e = s.FindProperty("entries");
             SetEntry(e, "quest.log", "Misiones", "Quests");
+            SetEntry(e, "inventory.trash", "Arrastra aquí para desechar", "Drag here to discard");
+            SetEntry(e, "inventory.trash_undo", "Desechado: {0} x{1}  ·  clic para recuperar", "Discarded: {0} x{1}  ·  click to take back");
+            SetEntry(e, "inventory.discarded", "Objeto desechado", "Item discarded");
             SetEntry(e, "quest.track", "Seguir esta misión", "Follow this quest");
             SetEntry(e, "quest.following", "Siguiendo", "Following");
             SetEntry(e, "quest.tracked_mark", "» ", "» ");

@@ -29,6 +29,10 @@ namespace Abyss.UI
         private InputAction toggle;
         private int dragged = -1;
         private InventoryTabs tabs;
+        private InventoryTrashView trash;
+        private readonly ItemStorage discarded = new ItemStorage(1);
+        /// <summary>Latest discarded stack, recoverable until the next discard or until the backpack closes.</summary>
+        public ItemInstance LastDiscarded => discarded.GetSlot(0);
         /// <summary>Shared item tooltip.</summary>
         public TooltipUI Tooltip => tooltip;
         /// <summary>Whether an occupied slot is being dragged.</summary>
@@ -40,7 +44,7 @@ namespace Abyss.UI
         { inventory = backpack; interactions = commands; manager = stack; actions = input; slots = cells; weight = loadText; weightFill = loadFill; tooltip = help; sort = sortButton; dragView = ghost; dragGroup = ghostGroup; dragLabel = ghostLabel; }
         private void Awake()
         {
-            tabs = GetComponent<InventoryTabs>();
+            tabs = GetComponent<InventoryTabs>(); trash = GetComponentInChildren<InventoryTrashView>(true);
             toggle = actions.FindAction("UI/Inventory", true); events = GameBootstrap.Instance.Events;
             dragRect = (RectTransform)dragView.transform; dragContainer = (RectTransform)dragRect.parent; EndDrag();
         }
@@ -92,6 +96,20 @@ namespace Abyss.UI
         public void EndDrag() { dragged = -1; if (dragGroup != null) dragGroup.alpha = 0f; }
         /// <summary>Moves a dragged stack into a target cell.</summary>
         public void DropTo(int index) { if (IsOpen && IsDragging) inventory.Move(dragged, index); EndDrag(); }
+        /// <summary>Discards the dragged stack into the trash.</summary>
+        public void DropToTrash()
+        {
+            if (IsOpen && IsDragging && inventory.TryDiscard(dragged, discarded))
+            { GameBootstrap.Instance.Events.RaiseNotification("inventory.discarded"); trash?.Refresh(); }
+            EndDrag();
+        }
+        /// <summary>Takes the latest discarded stack back into the backpack.</summary>
+        public void RecoverDiscarded()
+        {
+            ItemInstance item = LastDiscarded; if (!IsOpen || item == null || item.IsEmpty) return;
+            if (!inventory.TryWithdraw(discarded, 0, item.Amount)) GameBootstrap.Instance.Events.RaiseNotification("inventory.full");
+            trash?.Refresh();
+        }
         /// <summary>Splits half a stack into the first empty slot.</summary>
         public void Split(int index)
         {
@@ -100,9 +118,9 @@ namespace Abyss.UI
         }
         private void Sort() => inventory.Sort();
         /// <summary>Refreshes on open.</summary>
-        protected override void OnOpen() { tabs?.ShowGear(); Refresh(); }
+        protected override void OnOpen() { tabs?.ShowGear(); Refresh(); trash?.Refresh(); }
         /// <summary>Cancels dragging and tooltips on close.</summary>
-        protected override void OnClose() { tabs?.Close(); EndDrag(); tooltip.Hide(); }
+        protected override void OnClose() { tabs?.Close(); EndDrag(); tooltip.Hide(); inventory.ForgetDiscarded(discarded); trash?.Refresh(); }
     }
 }
 
